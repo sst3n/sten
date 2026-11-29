@@ -1,0 +1,20 @@
+{
+  "name": "My Store",
+  "platform": "shopify",
+  "url": "",
+  "currency": "EUR",
+  "markets": [],
+  "brand": {
+    "tagline": "",
+    "colors": { "primary": "#111111", "accent": "#ff5a36", "background": "#ffffff" },
+    "font": "Inter"
+  },
+  "products": [],
+  "policies": {
+    "shipping": "",
+    "returns": "",
+    "privacy": "",
+    "contactEmail": ""
+  },
+  "notes": ""
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "example-product",
+  "name": "Example Product",
+  "status": "idea",
+  "niche": "",
+  "supplier": {
+    "name": "",
+    "url": "",
+    "sku": "",
+    "shippingDays": ""
+  },
+  "costs": {
+    "currency": "EUR",
+    "product": 0,
+    "shipping": 0
+  },
+  "price": 0,
+  "compareAtPrice": 0,
+  "copy": {
+    "title": "",
+    "hook": "",
+    "benefits": [],
+    "description": ""
+  },
+  "images": [],
+  "ads": [],
+  "notes": ""
+}

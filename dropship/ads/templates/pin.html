@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="ad-size" content="1000x1500">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&display=swap" rel="stylesheet">
+<style>
+  /* Edit these to match the store brand */
+  :root { --bg: #fff4ec; --ink: #141414; --accent: #ff5a36; }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1000px; height: 1500px; overflow: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: Inter, system-ui, sans-serif;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 72px;
+  }
+  .badge {
+    align-self: flex-start; background: var(--accent); color: #fff;
+    font-weight: 800; font-size: 34px; padding: 12px 24px; border-radius: 999px;
+  }
+  .product {
+    flex: 1; margin: 72px 0; border-radius: 32px;
+    background: #ffd9c7 center / contain no-repeat;
+    /* Replace with the product photo: background-image: url("product.png"); */
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; color: #b0644a;
+  }
+  h1 { font-weight: 800; font-size: 84px; line-height: 1.05; letter-spacing: -0.02em; }
+  p { font-weight: 500; font-size: 34px; margin-top: 16px; opacity: 0.8; }
+  .cta {
+    display: inline-block; margin-top: 28px; background: var(--ink); color: #fff;
+    font-weight: 800; font-size: 34px; padding: 20px 40px; border-radius: 16px;
+  }
+</style>
+</head>
+<body>
+  <div class="badge">-30% TODAY</div>
+  <div class="product">Product photo here</div>
+  <div>
+    <h1>Headline that names the problem</h1>
+    <p>One line on the benefit. Free shipping.</p>
+    <div class="cta">Shop now →</div>
+  </div>
+</body>
+</html>
