@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=Caveat:wght@600;700&display=swap');
+:root { --bg:#f5f0e8; --ink:#111318; --muted:#5b5f69; --accent:#ff5a2c; --navy:#0f1b2d; --pin:#2f7cf6; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { width:1080px; height:1080px; overflow:hidden; background:var(--bg); color:var(--ink); font-family:Inter,system-ui,sans-serif; position:relative; }
+.card { width:400px; height:252px; border-radius:22px; position:relative;
+  background: linear-gradient(135deg,#26272b 0%,#121316 55%,#2c2d31 100%);
+  box-shadow: 0 2px 0 #000, 0 30px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12); }
+.card::after { content:""; position:absolute; inset:0; border-radius:22px;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.10) 45%, transparent 60%); }
+.card .logo { position:absolute; left:30px; top:28px; display:flex; align-items:center; gap:10px; color:#e9e9ec; font-weight:700; font-size:22px; letter-spacing:.02em; }
+.card .dot { width:26px; height:26px; border-radius:50%; border:3px solid #e9e9ec; position:relative; }
+.card .dot::after { content:""; position:absolute; width:8px; height:8px; border-radius:50%; background:var(--accent); left:6px; top:6px; }
+.card .btn { position:absolute; right:30px; bottom:28px; width:34px; height:34px; border-radius:50%; background:#1b1c1f; box-shadow: inset 0 1px 2px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.08); }
+.card .thin { position:absolute; left:30px; bottom:30px; color:#9a9ba1; font-size:16px; font-weight:500; letter-spacing:.08em; }
+.cta { display:inline-block; background:var(--ink); color:#fff; font-weight:800; font-size:30px; padding:20px 38px; border-radius:16px; }
+.badge { display:inline-block; background:var(--accent); color:#fff; font-weight:800; font-size:28px; padding:12px 24px; border-radius:999px; }
+.phone { width:300px; height:600px; border-radius:46px; background:#111; padding:14px; box-shadow:0 30px 60px rgba(0,0,0,.3); }
+.screen { width:100%; height:100%; border-radius:34px; overflow:hidden; position:relative;
+  background: #e8eef3;
+  background-image: linear-gradient(90deg, rgba(255,255,255,.9) 14px, transparent 14px), linear-gradient(0deg, rgba(255,255,255,.9) 14px, transparent 14px), linear-gradient(35deg, transparent 47%, #ffd98a 47%, #ffd98a 53%, transparent 53%);
+  background-size: 120px 120px, 120px 120px, 100% 100%; }
+.pin { position:absolute; width:64px; height:64px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); background:var(--pin); box-shadow:0 8px 16px rgba(0,0,0,.25); }
+.pin::after { content:"👛"; position:absolute; transform:rotate(45deg); font-size:28px; left:16px; top:14px; }
+.sheet { position:absolute; left:0; right:0; bottom:0; background:#fff; border-radius:26px 26px 0 0; padding:22px 22px 30px; }
+.sheet b { font-size:24px; display:block; } .sheet span { color:var(--muted); font-size:17px; }
+.sheet .row { margin-top:16px; display:flex; gap:10px; } .sheet .row div { flex:1; background:#eef1f5; border-radius:14px; padding:12px; font-size:16px; font-weight:700; text-align:center; color:var(--pin); }

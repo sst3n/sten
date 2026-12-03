@@ -1,0 +1,18 @@
+{
+  "slug": "wallet-tracker-card",
+  "name": "Slim Wallet Tracker Card (iPhone Find My / Android Find Hub)",
+  "status": "building",
+  "niche": "US adults who misplace wallets, travelers (luggage, passport)",
+  "supplier": {
+    "name": "TBD: CJdropshipping or Zendrop, US warehouse only (Sten's rule, not AliExpress)",
+    "url": "", "sku": "", "shippingDays": "target 3-7 from US warehouse"
+  },
+  "costs": {"currency": "USD", "product": 10.5, "shipping": 0, "note": "GUESS until CJ/Zendrop US quote"},
+  "price": 34.99,
+  "bundles": {"3 cards (buy 2 get 1)": 69.99, "5 cards (buy 3 get 2)": 104.99},
+  "competitor": "Spotminders: $39/card, 3 for $78, 5 for $117, Apple-only, ~160 active Meta image ads (3 Dec 2026), mostly advertorial persona pages.",
+  "angle": "Works with iPhone OR Android (Spotminders is Apple-only), cheaper bundles.",
+  "shopify": {"productHandle": "wallet-tracker-card", "status": "DRAFT"},
+  "ads": ["ads/wallet-tracker-card/square-map-hook", "square-offer-bogo", "square-pocket-panic", "square-postit-native", "square-us-vs-them"],
+  "notes": "Confirmed by Sten 2026-12-03. Shopify images are temporary; replace with supplier photos. Don't claim exact thickness or Apple MFi unless supplier confirms."
+}
