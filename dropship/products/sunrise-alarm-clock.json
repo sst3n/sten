@@ -1,0 +1,34 @@
+{
+  "slug": "sunrise-alarm-clock",
+  "name": "Sunrise Alarm Clock (Wake-Up Light)",
+  "status": "idea",
+  "niche": "Sleep and morning routine; US adults who hate waking up in the dark",
+  "supplier": {
+    "name": "GUESS: AliExpress or CJdropshipping, pick a seller with a US warehouse",
+    "url": "",
+    "sku": "",
+    "shippingDays": "GUESS: 3-7 from a US warehouse, 7-15 from China"
+  },
+  "costs": {
+    "currency": "USD",
+    "product": 17,
+    "shipping": 6
+  },
+  "price": 49.99,
+  "compareAtPrice": 89.99,
+  "copy": {
+    "title": "Sunrise Alarm Clock: Wake Up to Light, Not a Siren",
+    "hook": "It's pitch black at 7am. Your alarm doesn't have to be.",
+    "benefits": [
+      "Light slowly brightens 30 minutes before your alarm, like a real sunrise",
+      "Wake up gently instead of being jolted by a siren",
+      "Nature sounds and FM radio, or no sound at all",
+      "Sunset mode dims the light to help you fall asleep",
+      "Doubles as a bedside lamp and night light"
+    ],
+    "description": "Winter mornings are dark, and getting up in the dark feels awful. This clock fills your room with warm light that rises from deep red to bright daylight in the 30 minutes before your alarm, so your body is already waking up when the sound starts. At night, sunset mode fades the light out as you fall asleep. Plugs in over USB, with nothing to install."
+  },
+  "images": [],
+  "ads": [],
+  "notes": "Market: USA. Updated 2026-12-03 for the US. Runner-up to led-face-mask. GUESSES: product cost, shipping, shipping days, price and feature list. Margin at these guesses: 49.99 - 17 - 6 - 1.50 fees = ~25.49 (~51%), price ~2.9x product cost (just under the 3x target). CHECKED Google Trends US: 'sunrise alarm clock' yearly average 3.9 (2024) -> 5.2 (2025) -> 9.4 (2026) on a scale shared with led face mask and hand warmer, but Nov 2026 (9) is flat against Nov 2025 (10). CHECKED Meta Ad Library US, active image ads with the exact phrase 'sunrise alarm' (3 Dec 2026): 17 ads, and nearly all are long sleep-supplement advertorials, not sunrise clocks. No active image ads found for Hatch or Loftie, so there are no big-brand static ads to model after. Do not use Hatch or Loftie names or photos."
+}

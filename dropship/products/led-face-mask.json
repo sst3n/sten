@@ -1,0 +1,33 @@
+{
+  "slug": "led-face-mask",
+  "name": "LED Light Therapy Face Mask",
+  "status": "testing",
+  "niche": "At-home skincare; US women 30-55 who want a spa-style glow routine",
+  "supplier": {
+    "name": "GUESS: AliExpress or CJdropshipping, pick a seller with a US warehouse and FCC-marked units",
+    "url": "",
+    "sku": "",
+    "shippingDays": "GUESS: 3-7 from a US warehouse, 7-15 from China"
+  },
+  "costs": {
+    "currency": "USD",
+    "product": 24,
+    "shipping": 7
+  },
+  "price": 89.99,
+  "compareAtPrice": 179.99,
+  "copy": {
+    "title": "LED Glow Mask: Your 10-Minute At-Home Facial",
+    "hook": "The spa facial you can do on the couch in 10 minutes.",
+    "benefits": [
+      "Red, blue and near-infrared light modes in one mask",
+      "10 minutes a day, hands-free, while you watch TV",
+      "Soft, flexible fit with a wireless remote",
+      "Costs less than one in-clinic LED session"
+    ],
+    "description": "Put it on, pick a light mode and relax for 10 minutes. The flexible mask sits close to your skin so the light reaches every part of your face, and it switches off on its own when the session ends. Make it part of your evening routine for a skin glow you can see in the mirror."
+  },
+  "images": [],
+  "ads": [],
+  "notes": "Market: USA. First test product, picked 2026-12-03 (replaces the sunrise alarm clock). GUESSES: product cost, shipping, shipping days, price, compare-at price and light modes. Margin at these guesses: 89.99 - 24 - 7 - 2.70 fees = ~56.29 (~63%), price ~3.7x product cost. CHECKED Google Trends US: 'led face mask' yearly average 5.1 (2023) -> 7.5 (2024) -> 13.2 (2025) -> 33.5 (2026), about 3x the sunrise alarm clock and above hand warmer; Nov 2026 is level with Nov 2025 (29 vs 28), so it has stopped growing but stays high. CHECKED Meta Ad Library US (3 Dec 2026): 13 active image ads with the exact phrase 'led face mask' and ~190 for 'red light therapy mask'. Brands to model static ads on: Omnilux (running image ads now) and ErythrosLight (10+ static variants started 20-27 Nov, a sign it is scaling). Several advertorial-style advertisers too (Eluraskin, Red Light Wellness). RISKS: keep claims cosmetic ('glow', 'routine'), never medical ('cures acne', 'removes wrinkles'), because Meta health-claim rules and the FTC apply. Expect more returns than a cheap gadget. Do not use Omnilux, CurrentBody or Solawave names or photos in ads. Ad angles to test: (1) 'spa facial on the couch' lifestyle image, (2) price comparison vs in-clinic LED sessions, (3) Christmas gift for her."
+}
