@@ -4,15 +4,63 @@
   "status": "building",
   "niche": "US adults who misplace wallets, travelers (luggage, passport)",
   "supplier": {
-    "name": "TBD: CJdropshipping or Zendrop, US warehouse only (Sten's rule, not AliExpress)",
-    "url": "", "sku": "", "shippingDays": "target 3-7 from US warehouse"
+    "name": "CJ Dropshipping",
+    "product": "Ultra-thin Wireless Charging Card With Anti-loss Tracker",
+    "url": "https://cjdropshipping.com/product/ultra-thin-wireless-charging-card-with-anti-loss-tracker-p-2601030504481607600.html",
+    "spu": "CJYD2711530",
+    "skus": {
+      "iPhone (Find My)": {
+        "sku": "CJYD271153001AZ",
+        "cost_usd": 7.13
+      },
+      "Android (Find Hub)": {
+        "sku": "CJYD271153002BY",
+        "cost_usd": 7.79
+      },
+      "Dual (not used)": {
+        "sku": "CJYD271153003CX",
+        "cost_usd": 8.26
+      }
+    },
+    "ships_from": "China (no US-warehouse card tracker on CJ or Zendrop as of 2026-12-04)",
+    "shipping": "CJPacket SP Sensitive, about $4.88, 7-13 days to US",
+    "supplier_rating": "4.9/5",
+    "linked_in_cj": true
   },
-  "costs": {"currency": "USD", "product": 10.5, "shipping": 0, "note": "GUESS until CJ/Zendrop US quote"},
+  "costs": {
+    "currency": "USD",
+    "product": 10.5,
+    "shipping": 0,
+    "note": "GUESS until CJ/Zendrop US quote"
+  },
   "price": 39.99,
-  "bundles": {"3 cards (buy 2 get 1)": 69.99, "5 cards (buy 3 get 2)": 104.99},
+  "bundles": {
+    "3 cards (buy 2 get 1)": 69.99,
+    "5 cards (buy 3 get 2)": 104.99
+  },
   "competitor": "Spotminders: $39/card, 3 for $78, 5 for $117, Apple-only, ~160 active Meta image ads (3 Dec 2026), mostly advertorial persona pages.",
   "angle": "Works with iPhone OR Android (Spotminders is Apple-only), cheaper bundles.",
-  "shopify": {"productHandle": "wallet-tracker-card", "status": "DRAFT"},
-  "ads": ["ads/wallet-tracker-card/square-map-hook", "square-offer-bogo", "square-pocket-panic", "square-postit-native", "square-us-vs-them"],
-  "notes": "Confirmed by Sten 2026-12-03. Shopify images are temporary; replace with supplier photos. Don't claim exact thickness or Apple MFi unless supplier confirms."
+  "shopify": {
+    "productHandle": "wallet-tracker-card",
+    "status": "DRAFT"
+  },
+  "ads": [
+    "ads/wallet-tracker-card/square-map-hook",
+    "square-offer-bogo",
+    "square-pocket-panic",
+    "square-postit-native",
+    "square-us-vs-them"
+  ],
+  "notes": "Confirmed by Sten 2026-12-03. Shopify images are temporary; replace with supplier photos. Don't claim exact thickness or Apple MFi unless supplier confirms.",
+  "pricing": {
+    "single_usd": 34.99,
+    "compare_at_usd": 54.99,
+    "offer": "Automatic Shopify discount: Buy 2, Get 1 Free (3 for $69.98)",
+    "note": "Pack variants removed so CJ ships the right quantity."
+  },
+  "unit_economics": {
+    "landed_cost_1_usd": "~12.0-12.7 (card + CJPacket)",
+    "profit_1_card_before_ads_usd": "~21",
+    "profit_3_cards_before_ads_usd": "~35-38 (estimate; CJ multi-unit shipping not yet quoted)"
+  }
 }
