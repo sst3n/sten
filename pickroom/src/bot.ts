@@ -8,7 +8,7 @@ export interface BotConfig {
   ownerIds: number[];
   vipChannelId: string;
   freeChannelId?: string;
-  whopUrl: string;
+  joinUrl: string;
   price: string;
   brand: string;
   /** 0=Sunday..6=Saturday, UTC; undefined turns the weekly recap off. */
@@ -63,7 +63,7 @@ export class PicksBot {
     if (cmd === 'start' || cmd === 'join' || cmd === 'help') {
       const all = stats(this.store.state.picks);
       await reply(
-        [`<b>${esc(this.cfg.brand)}</b>`, `Verified record: ${recordLine(all)}`, '', pitch(this.cfg.whopUrl, this.cfg.price, this.cfg.brand), '', DISCLAIMER].join('\n'),
+        [`<b>${esc(this.cfg.brand)}</b>`, `Verified record: ${recordLine(all)}`, '', pitch(this.cfg.joinUrl, this.cfg.price, this.cfg.brand), '', DISCLAIMER].join('\n'),
       );
       if (owner) await reply(OWNER_HELP);
       return;
@@ -117,7 +117,7 @@ export class PicksBot {
       if (!this.cfg.freeChannelId) return void (await reply('Set FREE_CHANNEL_ID first.'));
       const pick = this.store.get(Number(arg));
       if (!pick) return void (await reply('No pick with that number.'));
-      await this.chat.send(this.cfg.freeChannelId, `${pickMessage(pick, '🎁 FREE PLAY')}\n\n${pitch(this.cfg.whopUrl, this.cfg.price, this.cfg.brand)}`);
+      await this.chat.send(this.cfg.freeChannelId, `${pickMessage(pick, '🎁 FREE PLAY')}\n\n${pitch(this.cfg.joinUrl, this.cfg.price, this.cfg.brand)}`);
       await reply(`Pick #${pick.id} (${american(pick.odds)}) posted to the free channel.`);
       return;
     }
@@ -136,7 +136,7 @@ export class PicksBot {
     const body = [statsMessage('📊 Last 7 days', week), '', `All-time: ${recordLine(all)}`].join('\n');
     await this.chat.send(this.cfg.vipChannelId, body);
     if (this.cfg.freeChannelId) {
-      await this.chat.send(this.cfg.freeChannelId, `${body}\n\n${pitch(this.cfg.whopUrl, this.cfg.price, this.cfg.brand)}\n\n${DISCLAIMER}`);
+      await this.chat.send(this.cfg.freeChannelId, `${body}\n\n${pitch(this.cfg.joinUrl, this.cfg.price, this.cfg.brand)}\n\n${DISCLAIMER}`);
     }
   }
 

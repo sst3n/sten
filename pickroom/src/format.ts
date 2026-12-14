@@ -43,8 +43,8 @@ export function statsMessage(title: string, s: Stats) {
   ].join('\n');
 }
 
-export function pitch(whopUrl: string, price: string, brand: string) {
-  return `🔒 Get every pick in <b>${esc(brand)} VIP</b> for <b>${esc(price)}</b>, cancel anytime:\n${esc(whopUrl)}`;
+export function pitch(joinUrl: string, price: string, brand: string) {
+  return `🔒 Get every pick in <b>${esc(brand)} VIP</b> for <b>${esc(price)}</b>, cancel anytime:\n${esc(joinUrl)}`;
 }
 
 export const DISCLAIMER = '<i>18+/21+ where required. Picks are opinions, not guarantees. Bet responsibly.</i>';

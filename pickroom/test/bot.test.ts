@@ -15,7 +15,7 @@ function setup(now = new Date('2026-12-14T15:00:00Z')) {
   const path = join(mkdtempSync(join(tmpdir(), 'pickroom-')), 'state.json');
   const store = new Store(path);
   const bot = new PicksBot(
-    { ownerIds: [OWNER], vipChannelId: 'vip', freeChannelId: 'free', whopUrl: 'https://whop.com/x', price: '$10/week', brand: 'Test', recapDay: 1, recapHour: 14 },
+    { ownerIds: [OWNER], vipChannelId: 'vip', freeChannelId: 'free', joinUrl: 'https://example.com/join', price: '$10/week', brand: 'Test', recapDay: 1, recapHour: 14 },
     store, chat, () => now,
   );
   const dm = (fromId: number, text: string) => bot.handle({ chatId: fromId, chatType: 'private', fromId, text });
@@ -37,13 +37,13 @@ test('owner posts a pick to VIP and grades it as a reply', async () => {
   assert.equal(new Store(path).get(1)!.result, 'win'); // persisted
 });
 
-test('fans see the record and the Whop link but cannot post', async () => {
+test('fans see the record and the join link but cannot post', async () => {
   const { sent, dm, store } = setup();
   await dm(FAN, '/pick NBA | a | b | -110 | 1');
   assert.equal(store.state.picks.length, 0);
   assert.match(sent.at(-1)!.html, /\/join/);
   await dm(FAN, '/start');
-  assert.match(sent.at(-1)!.html, /\$10\/week[\s\S]*whop\.com\/x/);
+  assert.match(sent.at(-1)!.html, /\$10\/week[\s\S]*example\.com\/join/);
 });
 
 test('ignores commands outside private chats', async () => {
@@ -57,5 +57,5 @@ test('weekly recap posts once to both channels', async () => {
   await bot.tick();
   await bot.tick();
   assert.deepEqual(sent.map((s) => s.chat), ['vip', 'free']);
-  assert.match(sent[1].html, /whop\.com/);
+  assert.match(sent[1].html, /example\.com/);
 });

@@ -20,7 +20,7 @@ const bot = new PicksBot(
     ownerIds: need('OWNER_IDS').split(',').map((s) => Number(s.trim())).filter(Number.isFinite),
     vipChannelId: need('VIP_CHANNEL_ID'),
     freeChannelId: env('FREE_CHANNEL_ID'),
-    whopUrl: need('WHOP_URL'),
+    joinUrl: need('JOIN_URL'),
     price: env('PRICE_TEXT') ?? '$10/week',
     brand: env('BRAND') ?? 'Pickroom',
     recapDay: env('RECAP_DAY') === undefined ? undefined : Number(env('RECAP_DAY')),

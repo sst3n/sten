@@ -1,6 +1,6 @@
 # pickroom
 
-A paid sports-picks Telegram channel: members pay **$10/week through Whop**
+A paid sports-picks Telegram channel: members pay **$10/week through [PretoPay](https://www.pretopay.com)**
 and get into a private VIP channel. This bot posts your picks there, grades
 them, keeps a public record (W-L-P, units, ROI, streak) and sends the weekly
 recap. It also posts free plays and the join link to an optional free channel
@@ -10,8 +10,8 @@ to bring in new members.
 
 | Part | Who does it |
 | --- | --- |
-| Taking the $10/week payment, renewals, cancellations | **Whop** |
-| Adding paying members to the VIP channel, removing them when they stop paying | **Whop's Telegram integration** (no code) |
+| Taking the $10/week payment, weekly renewals, cancellations | **PretoPay** |
+| Adding paying members to the VIP channel, removing them when they stop paying | **PretoPay's bot** (no code) |
 | Posting picks, grading, record, recaps, free plays, the pitch | **this bot** |
 
 ## Setup (about 20 minutes)
@@ -22,12 +22,14 @@ to bring in new members.
    - Add the bot to both channels as an admin that can post messages.
    - Get your own user id from [@userinfobot](https://t.me/userinfobot). To get a
      channel id, forward one of its posts to @userinfobot. It looks like `-100…`.
-2. **Whop**
-   - Create a product and a plan: **$10, renews every week**.
-   - In the product, add Whop's **Telegram** app and connect it to the VIP
-     channel. Whop then lets in paying members and removes the ones whose
-     membership ends.
-   - Copy the product's checkout link. This is `WHOP_URL`.
+2. **PretoPay**
+   - Sign up at [pretopay.com](https://www.pretopay.com) and add the PretoPay
+     bot to the VIP channel as an admin. It needs this to let paying members
+     in and remove the ones who stop paying.
+   - Create a subscription plan: **$10, renews every week**. To change the
+     price or period later, also update `PRICE_TEXT` (for example `$35/month`).
+   - Copy the plan's payment link. This is `JOIN_URL`.
+   - The bot needs two admins in the VIP channel: PretoPay's bot and this one.
 3. **Run the bot** (Node 22.18 or newer):
    ```bash
    cp .env.example .env
@@ -61,7 +63,7 @@ DM the bot. Only the ids in `OWNER_IDS` can use these commands:
 - Each week (`RECAP_DAY`/`RECAP_HOUR`, UTC) the bot posts a recap to VIP. It
   also posts it to the free channel with the $10/week link.
 
-Anyone else who DMs the bot gets your verified record and the Whop link
+Anyone else who DMs the bot gets your verified record and the PretoPay link
 (`/start`, `/join`), and can check `/record`.
 
 ## Development
@@ -78,6 +80,6 @@ npm run typecheck
 
 ## Before you sell
 
-Selling betting picks is regulated in some places, and Whop has its own rules
-for gambling-related products. Check both for where you and your members are.
+Selling betting picks is regulated in some places, and PretoPay and your
+card processor may have their own rules for gambling-related products. Check both for where you and your members are.
 Every recap and pitch carries an 18+/21+ "bet responsibly" line. Keep it.

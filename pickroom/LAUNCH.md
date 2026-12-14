@@ -2,7 +2,7 @@
 
 Copy for day one. "Pickroom" is a placeholder: swap in your brand everywhere.
 
-## Whop product page
+## PretoPay plan page
 
 **Title:** Pickroom VIP: daily sports picks
 
@@ -17,7 +17,7 @@ Copy for day one. "Pickroom" is a placeholder: swap in your brand everywhere.
 > - Every pick graded in public. Our record is never edited or deleted
 > - Weekly recap with record, units and ROI
 >
-> You're added to the Telegram channel automatically as soon as you subscribe.
+> You're let into the Telegram channel as soon as you subscribe, and it renews every week until you cancel.
 > 18+/21+ where required. Picks are opinions, not guarantees. Bet responsibly.
 
 ## VIP channel
@@ -48,16 +48,16 @@ Copy for day one. "Pickroom" is a placeholder: swap in your brand everywhere.
 > 📈 Every VIP pick is graded in public. Wins and losses, nothing deleted.
 > Free plays drop here a few times a week. Everything else is in VIP.
 >
-> 🔒 VIP: $10/week, cancel anytime → WHOP_URL
+> 🔒 VIP: $10/week, cancel anytime → JOIN_URL
 
 **Promo post templates** (one or two a week, after a good day; never promise profit):
 > ✅ VIP went 4-1 last night (+3.2u). Full record is public: DM @YourBot /record
-> Join for $10/week → WHOP_URL
+> Join for $10/week → JOIN_URL
 
-> 🎁 Today's free play is up ⬆️. The rest of the card is in VIP. $10/week → WHOP_URL
+> 🎁 Today's free play is up ⬆️. The rest of the card is in VIP. $10/week → JOIN_URL
 
 ## Rules for yourself
 
 - Post before the game starts, every time. Late picks kill trust.
 - Grade everything, including losses, the same day.
-- Don't use "lock", "guaranteed" or "can't lose". It's misleading, and Whop and Telegram can act on it.
+- Don't use "lock", "guaranteed" or "can't lose". It's misleading, and payment providers and Telegram can act on it.
