@@ -1,10 +1,10 @@
 # Launch kit
 
-Copy for day one. "Pickroom" is a placeholder: swap in your brand everywhere.
+Copy for day one. Brand: Nordic Sports Picks (@nordicsportspicks).
 
 ## PretoPay plan page
 
-**Title:** Pickroom VIP: daily sports picks
+**Title:** Nordic Sports Picks VIP: daily sports picks
 
 **Price:** $10 / week, cancel anytime
 
@@ -22,10 +22,10 @@ Copy for day one. "Pickroom" is a placeholder: swap in your brand everywhere.
 
 ## VIP channel
 
-**Description:** Pickroom VIP. Every pick, graded in public. Questions: DM @YourBot
+**Description:** Nordic Sports Picks VIP. Every pick, graded in public. Questions: DM @nordicsportspicks_bot
 
 **Pinned welcome post:**
-> 👋 Welcome to Pickroom VIP.
+> 👋 Welcome to Nordic Sports Picks VIP.
 >
 > **How it works**
 > • Picks are posted here before games start: selection, odds, units.
@@ -35,7 +35,7 @@ Copy for day one. "Pickroom" is a placeholder: swap in your brand everywhere.
 >
 > **Odds move.** If your price is much worse than the one posted, it's fine to pass.
 >
-> Check the record any time: DM @YourBot /record
+> Check the record any time: DM @nordicsportspicks_bot /record
 >
 > 18+/21+ where required. Picks are opinions, not guarantees. Bet responsibly.
 > Problem gambling help: 1-800-GAMBLER (US), BeGambleAware.org (UK).
@@ -51,7 +51,7 @@ Copy for day one. "Pickroom" is a placeholder: swap in your brand everywhere.
 > 🔒 VIP: $10/week, cancel anytime → JOIN_URL
 
 **Promo post templates** (one or two a week, after a good day; never promise profit):
-> ✅ VIP went 4-1 last night (+3.2u). Full record is public: DM @YourBot /record
+> ✅ VIP went 4-1 last night (+3.2u). Full record is public: DM @nordicsportspicks_bot /record
 > Join for $10/week → JOIN_URL
 
 > 🎁 Today's free play is up ⬆️. The rest of the card is in VIP. $10/week → JOIN_URL
