@@ -1,0 +1,63 @@
+# Launch kit
+
+Copy for day one. "Pickroom" is a placeholder: swap in your brand everywhere.
+
+## Whop product page
+
+**Title:** Pickroom VIP: daily sports picks
+
+**Price:** $10 / week, cancel anytime
+
+**Description:**
+> Every pick we make, posted in a private Telegram channel before the game, with
+> odds, units and the reasoning behind it.
+>
+> - Daily plays across NBA, NFL, NHL, MLB, soccer and more
+> - Clear unit sizing on every pick (1u = 1% of your bankroll)
+> - Every pick graded in public. Our record is never edited or deleted
+> - Weekly recap with record, units and ROI
+>
+> You're added to the Telegram channel automatically as soon as you subscribe.
+> 18+/21+ where required. Picks are opinions, not guarantees. Bet responsibly.
+
+## VIP channel
+
+**Description:** Pickroom VIP. Every pick, graded in public. Questions: DM @YourBot
+
+**Pinned welcome post:**
+> 👋 Welcome to Pickroom VIP.
+>
+> **How it works**
+> • Picks are posted here before games start: selection, odds, units.
+> • 1u = 1% of your bankroll. Don't chase, don't go over 5u on anything.
+> • Each result is posted as a reply to its pick, with the running record.
+> • A full recap is posted every Monday.
+>
+> **Odds move.** If your price is much worse than the one posted, it's fine to pass.
+>
+> Check the record any time: DM @YourBot /record
+>
+> 18+/21+ where required. Picks are opinions, not guarantees. Bet responsibly.
+> Problem gambling help: 1-800-GAMBLER (US), BeGambleAware.org (UK).
+
+## Free channel
+
+**Description:** Free plays + our full public record. VIP: $10/week ⤵️
+
+**Pinned post:**
+> 📈 Every VIP pick is graded in public. Wins and losses, nothing deleted.
+> Free plays drop here a few times a week. Everything else is in VIP.
+>
+> 🔒 VIP: $10/week, cancel anytime → WHOP_URL
+
+**Promo post templates** (one or two a week, after a good day; never promise profit):
+> ✅ VIP went 4-1 last night (+3.2u). Full record is public: DM @YourBot /record
+> Join for $10/week → WHOP_URL
+
+> 🎁 Today's free play is up ⬆️. The rest of the card is in VIP. $10/week → WHOP_URL
+
+## Rules for yourself
+
+- Post before the game starts, every time. Late picks kill trust.
+- Grade everything, including losses, the same day.
+- Don't use "lock", "guaranteed" or "can't lose". It's misleading, and Whop and Telegram can act on it.
