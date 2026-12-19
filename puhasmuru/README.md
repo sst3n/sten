@@ -1,16 +1,16 @@
-# Puhas Muru: koerajäätmete koristus (Eesti)
+# Puhas Käpp: koerajäätmete koristus (Eesti)
 
-Puhas Muru korjab püsitellimusega eramuaedadest koerte väljaheiteid.
+Puhas Käpp korjab püsitellimusega eramuaedadest koerte väljaheiteid.
 Alustame Tallinnast ja Harjumaa eramurajoonidest.
 
 - `index.html` on valmis eestikeelne koduleht. See koosneb ühest failist, ei vaja ehitamist
   ja sisaldab hinnakalkulaatorit.
 - Allpool on käivitusplaan.
 
-> Kontrolli enne avaldamist. Äriregistri otsing ei leidnud ettevõtet nimega
-> „Puhas Muru”. Kontrolli nime ise uuesti [äriregistris](https://ariregister.rik.ee).
-> Kontrolli ka, kas domeen **puhasmuru.ee** on vaba. Seda ei ole veel kontrollitud.
-> Telefon, e-post ja registrikood on lehel praegu kohatäitjad. Asenda need
+> Kontrolli enne avaldamist. Nime „Puhas Käpp” ei ole kontrollitud. Vaata
+> [äriregistrist](https://ariregister.rik.ee), et keegi teine seda juba ei kasuta.
+> Kontrolli ka, kas domeen **puhaskapp.ee** on vaba. Seda ei ole veel kontrollitud.
+> Telefon ja e-post on lehel praegu kohatäitjad. Asenda need
 > faili `index.html` jaluses ja kontaktiplokis.
 
 ## Miks see äri
