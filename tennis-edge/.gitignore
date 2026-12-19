@@ -1,0 +1,5 @@
+data/
+reports/
+today.csv
+config.json
+__pycache__/
