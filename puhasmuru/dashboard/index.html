@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puhas Käpp juhtpaneel</title>
-<meta name="claude:search" content="Business dashboard for a dog-waste pickup service, with KPIs for monthly income, costs, profit and recurring revenue. The middle section holds an editable list of job site addresses with plan, weekday, price and status, plus today's route with done ticks. Below are income and expense records and a six-month bar chart. White and green CRM-style admin panel, in Estonian.">
+<meta name="claude:search" content="Business dashboard for a dog-waste pickup service, with KPIs for monthly income, costs, profit and recurring revenue. The middle section holds an editable list of job site addresses with plan, weekday, price and status. Below are a staff table showing each worker's phone and job sites, income and expense records with a six-month bar chart, and at the bottom an optimizer that suggests price, route and cost improvements and can ask Claude for more ideas. White and green CRM-style admin panel, in Estonian.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -50,8 +50,7 @@ label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
 input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
 textarea{min-height:64px;resize:vertical}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--g);color:#fff;font-weight:700;cursor:pointer}
-:root:not([data-theme=light]) .btn{color:light-dark(#fff,#0c1a10)}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--g);color:light-dark(#fff,#0c1a10);font-weight:700;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--g);border:1.5px solid var(--g)}
 .btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
 .btn.del{background:transparent;color:var(--red);border:1.5px solid currentColor}
@@ -79,13 +78,13 @@ textarea{min-height:64px;resize:vertical}
 .site a{color:var(--g);font-weight:600}
 .empty{padding:28px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:14px}
 /* lower grid */
-.lower{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.lower{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 @media(max-width:900px){.lower{grid-template-columns:minmax(0,1fr)}}
-.route li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.route ul{list-style:none;margin:0;padding:0}
-.route input{width:24px;height:24px;min-height:0;accent-color:var(--g);flex:none}
-.route .done span{text-decoration:line-through;color:var(--mut)}
-.route small{display:block;color:var(--mut)}
+.staffform{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));align-items:end;margin-bottom:12px}
+.staffform label{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips span{font-size:13px;background:var(--soft);color:var(--g2);border-radius:99px;padding:2px 8px}
+td .acts{display:flex;gap:6px;justify-content:flex-end}
 .bars{display:grid;gap:10px;margin:8px 0 16px}
 .bar{display:grid;grid-template-columns:48px minmax(0,1fr) 86px;align-items:center;gap:10px;font-size:14px}
 .bar .t{display:grid;gap:3px}
@@ -106,6 +105,18 @@ td.n.tulu{color:var(--g)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:12px;display:none;gap:12px;align-items:center;z-index:9;max-width:calc(100% - 24px)}
 .toast.show{display:flex}
 .toast button{background:var(--acc);color:#1b1a0c;border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer}
+.opt{background:var(--soft);border-radius:22px;padding:18px}
+.ins{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.in{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.in.best{border:2px solid var(--g)}
+.in h4{margin:0;font-size:17px;line-height:1.25}
+.in p{margin:0;color:var(--mut);font-size:15px}
+.in ol{margin:0;padding-left:20px;font-size:15px}
+.in .imp{font-weight:800;color:var(--g2);font-size:15px}
+.in .k{font-size:13px;font-weight:700;color:var(--mut)}
+.in .btn{align-self:flex-start;margin-top:auto}
+.ai{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 12px}
+.ai p{margin:0;color:var(--mut);font-size:14px;flex:1 1 260px}
 footer{margin:40px 0 30px;color:var(--mut);font-size:14px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -157,7 +168,7 @@ footer{margin:40px 0 30px;color:var(--mut);font-size:14px}
             <select id="f-status"><option value="aktiivne">Aktiivne</option><option value="paus">Pausil</option><option value="lopetatud">Lõpetatud</option></select></div>
         </div>
         <label for="f-worker">Tegija</label>
-        <input id="f-worker" placeholder="Kes selle aia teeb">
+        <select id="f-worker"></select>
         <label for="f-notes">Märkused (väravakood, koer, ligipääs)</label>
         <textarea id="f-notes"></textarea>
         <div class="actions">
@@ -179,9 +190,15 @@ footer{margin:40px 0 30px;color:var(--mut);font-size:14px}
   </section>
 
   <section class="lower">
-    <div class="card route">
-      <div class="head"><div><h2 id="routeTitle">Tänane ring</h2><p id="routeSub"></p></div></div>
-      <ul id="route"></ul>
+    <div class="card">
+      <div class="head"><div><h2>Personal</h2><p id="staffSub">Töötajad ja nende töökohad</p></div></div>
+      <form class="staffform" id="staffForm" autocomplete="off">
+        <div><label for="p-name">Nimi</label><input id="p-name" required placeholder="nt Karl"></div>
+        <div><label for="p-phone">Telefon</label><input id="p-phone" type="tel" placeholder="+372 …"></div>
+        <div style="grid-column:1/-1"><label for="p-notes">Märkus</label><input id="p-notes" placeholder="nt töötab E–K, oma jalgratas"></div>
+        <div class="actions" style="margin-top:0;grid-column:1/-1"><button class="btn" type="submit" id="p-save">Lisa töötaja</button><button class="btn ghost" type="button" id="p-cancel" hidden>Tühista</button></div>
+      </form>
+      <div class="scroll"><table class="stack"><thead><tr><th>Nimi</th><th>Telefon</th><th>Töökohad</th><th>Kuutulu</th><th></th></tr></thead><tbody id="staff"></tbody></table></div>
     </div>
 
     <div class="card">
@@ -197,6 +214,18 @@ footer{margin:40px 0 30px;color:var(--mut);font-size:14px}
         <div><button class="btn" type="submit">Lisa kanne</button></div>
       </form>
       <div class="scroll"><table class="stack"><thead><tr><th>Kuupäev</th><th>Kategooria</th><th>Märkus</th><th>Summa</th><th></th></tr></thead><tbody id="tx"></tbody></table></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-opt">
+    <div class="head"><div><h2 id="h-opt">Optimeerija</h2><p id="optSub">Leiab sinu andmetest kohad, kust saab rohkem teenida või aega kokku hoida.</p></div></div>
+    <div class="opt">
+      <div class="ins" id="ins"></div>
+      <div class="ai" id="aiBar" hidden>
+        <button class="btn" type="button" id="aiBtn">Genereeri uusi ideid</button>
+        <p>Claude saab ülevaate sinu numbritest (linnad, hinnad, kulud). Nimesid ega aadresse ei saadeta.</p>
+      </div>
+      <div class="ins" id="aiOut"></div>
     </div>
   </section>
 
@@ -217,19 +246,21 @@ const weekday = () => (new Date().getDay() + 6) % 7 + 1;
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const DAYS = ['', 'E', 'T', 'K', 'N', 'R', 'L', 'P'];
 const DAYNAMES = ['', 'esmaspäev', 'teisipäev', 'kolmapäev', 'neljapäev', 'reede', 'laupäev', 'pühapäev'];
+const DAYALL = ['', 'esmaspäevale', 'teisipäevale', 'kolmapäevale', 'neljapäevale', 'reedele', 'laupäevale', 'pühapäevale'];
+const DAYITI = ['', 'esmaspäeviti', 'teisipäeviti', 'kolmapäeviti', 'neljapäeviti', 'reediti', 'laupäeviti', 'pühapäeviti'];
 const PLANS = {nadal: 'Kord nädalas', '2nadal': 'Kord 2 nädala jooksul', '2xnadal': '2× nädalas', kord: 'Ühekordne'};
 const STATUS = {aktiivne: 'Aktiivne', paus: 'Pausil', lopetatud: 'Lõpetatud'};
 const CATS = {tulu: ['Püsiteenus', 'Kevadkoristus', 'Ühekordne töö', 'Muu tulu'], kulu: ['Töötasud', 'Kütus', 'Kotid ja tarvikud', 'Reklaam', 'Varustus', 'Muu kulu']};
 const MONTHS = ['jaan', 'veebr', 'märts', 'apr', 'mai', 'juuni', 'juuli', 'aug', 'sept', 'okt', 'nov', 'dets'];
 
-const state = {sites: [], tx: [], visits: [], editing: null, day: 0};
+const state = {sites: [], tx: [], staff: [], editing: null, editStaff: null, day: 0};
 
 /* ---------- storage: page db, with this-browser fallback ---------- */
 let db = null, mode = 'loading';
 const LS = 'puhasmuru-dash-v1';
 const local = {
   load() { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch { return {}; } },
-  save() { try { localStorage.setItem(LS, JSON.stringify({sites: state.sites, tx: state.tx, visits: state.visits})); } catch {} }
+  save() { try { localStorage.setItem(LS, JSON.stringify({sites: state.sites, tx: state.tx, staff: state.staff})); } catch {} }
 };
 async function put(col, obj) {
   const arr = state[col], i = arr.findIndex(x => x.id === obj.id);
@@ -250,7 +281,7 @@ function useLocal(reason) {
   if (mode === 'db') return;
   mode = 'local';
   const d = local.load();
-  state.sites = d.sites || []; state.tx = d.tx || []; state.visits = d.visits || [];
+  state.sites = d.sites || []; state.tx = d.tx || []; state.staff = d.staff || [];
   setSync(reason, false);
   $('foot').textContent = 'Andmebaas pole kättesaadav, seega andmed salvestatakse ainult selle brauseri mällu.';
   render();
@@ -262,7 +293,7 @@ async function connect() {
   } catch { db = null; }
   if (!db) { clearTimeout(timer); useLocal('Andmebaas pole saadaval. Salvestan selles brauseris.'); return; }
   let first = 0;
-  for (const col of ['sites', 'tx', 'visits']) {
+  for (const col of ['sites', 'tx', 'staff']) {
     db.collection(col).onSnapshot(snap => {
       clearTimeout(timer);
       if (mode !== 'db') { mode = 'db'; }
@@ -279,14 +310,11 @@ const monthKey = (offset = 0) => { const d = new Date(); d.setDate(1); d.setMont
 const sum = (arr, kind, m) => arr.filter(t => t.kind === kind && (!m || ym(t.date) === m)).reduce((a, t) => a + (+t.amount || 0), 0);
 const active = () => state.sites.filter(s => s.status === 'aktiivne');
 const recurring = () => active().filter(s => s.plan !== 'kord').reduce((a, s) => a + (+s.price || 0), 0);
-const todays = () => active().filter(s => +s.day === weekday());
-const doneToday = id => state.visits.find(v => v.siteId === id && v.date === today());
 
 /* ---------- render ---------- */
 function renderKpis() {
   const m = monthKey(), pm = monthKey(-1);
   const inc = sum(state.tx, 'tulu', m), exp = sum(state.tx, 'kulu', m), pinc = sum(state.tx, 'tulu', pm);
-  const t = todays(), d = t.filter(s => doneToday(s.id)).length;
   const diff = pinc ? Math.round((inc - pinc) / pinc * 100) : null;
   const k = [
     ['main', 'Kasum sel kuul', eur(inc - exp), 'tulu miinus kulu'],
@@ -294,7 +322,7 @@ function renderKpis() {
     ['', 'Kulud sel kuul', eur(exp), exp && inc ? Math.round(exp / inc * 100) + ' % tulust' : '—'],
     ['', 'Püsitulu kuus', eur(recurring()), 'aktiivsete pakettide hinnad'],
     ['', 'Aktiivsed kliendid', active().length, state.sites.filter(s => s.status === 'paus').length + ' pausil'],
-    ['', 'Tänane ring', d + ' / ' + t.length, t.length ? (t.length - d) + ' aeda veel teha' : 'täna pole aedu']
+    ['', 'Personal', state.staff.length, active().filter(s => !s.worker).length + ' aeda ilma tegijata']
   ];
   $('kpis').innerHTML = k.map(([c, l, v, s]) => `<div class="kpi ${c}"><span>${l}</span><b>${esc(v)}</b><small>${esc(s)}</small></div>`).join('');
   const now = new Date();
@@ -327,14 +355,21 @@ function renderSites() {
   }).join('');
 }
 
-function renderRoute() {
-  const t = todays();
-  $('routeTitle').textContent = 'Tänane ring';
-  $('routeSub').textContent = `${DAYNAMES[weekday()][0].toUpperCase() + DAYNAMES[weekday()].slice(1)}: ${t.length} aeda`;
-  $('route').innerHTML = t.length ? t.map(s => {
-    const d = !!doneToday(s.id);
-    return `<li class="${d ? 'done' : ''}"><input type="checkbox" data-visit="${esc(s.id)}" ${d ? 'checked' : ''} aria-label="Tehtud: ${esc(s.name)}"><div><span>${esc(s.name)}</span><small>${esc(s.address)}${s.worker ? ' · ' + esc(s.worker) : ''}</small></div></li>`;
-  }).join('') : '<li class="empty" style="display:block">Täna pole ühtegi aktiivset töökohta. Määra töökohale nädalapäev ja see ilmub siia.</li>';
+const sitesOf = n => state.sites.filter(s => s.worker === n && s.status !== 'lopetatud');
+function renderStaff() {
+  const rows = [...state.staff].sort((a, b) => String(a.name).localeCompare(b.name, 'et'));
+  $('staffSub').textContent = `${rows.length} töötajat · ${active().filter(s => s.worker).length} aeda määratud`;
+  $('staff').innerHTML = rows.length ? rows.map(p => {
+    const list = sitesOf(p.name), money = list.filter(s => s.status === 'aktiivne').reduce((a, s) => a + (+s.price || 0), 0);
+    return `<tr><td><b>${esc(p.name)}</b>${p.notes ? `<br><small style="color:var(--mut)">${esc(p.notes)}</small>` : ''}</td><td style="white-space:nowrap">${esc(p.phone)}</td><td><div class="chips">${list.map(s => `<span>${esc(DAYS[s.day])} · ${esc(s.name)}</span>`).join('') || '<small style="color:var(--mut)">pole veel</small>'}</div></td><td class="n">${esc(eur(money))}</td><td><div class="acts"><button class="btn ghost sm" data-editp="${esc(p.id)}">Muuda</button><button class="btn del sm" data-delp="${esc(p.id)}">Kustuta</button></div></td></tr>`;
+  }).join('') : '<tr><td colspan="5" style="color:var(--mut)">Töötajaid veel pole. Lisa esimene ülal.</td></tr>';
+  workerOptions($('f-worker').value);
+}
+function workerOptions(cur) {
+  const sel = $('f-worker'), names = state.staff.map(p => p.name).sort((a, b) => String(a).localeCompare(b, 'et'));
+  if (cur && !names.includes(cur)) names.push(cur);
+  sel.innerHTML = '<option value="">— määramata —</option>' + names.map(n => `<option>${esc(n)}</option>`).join('');
+  sel.value = cur || '';
 }
 
 function renderMoney() {
@@ -351,8 +386,8 @@ function renderMoney() {
 }
 
 function render() {
-  renderKpis(); renderDays(); renderSites(); renderRoute(); renderMoney();
-  $('clearSample').hidden = ![...state.sites, ...state.tx].some(x => x.sample);
+  renderKpis(); renderDays(); renderSites(); renderStaff(); renderMoney(); renderOpt();
+  $('clearSample').hidden = ![...state.sites, ...state.tx, ...state.staff].some(x => x.sample);
 }
 
 /* ---------- site form ---------- */
@@ -360,6 +395,7 @@ const F = ['name', 'address', 'phone', 'dogs', 'plan', 'day', 'price', 'status',
 const readForm = () => Object.fromEntries(F.map(k => [k, $('f-' + k).value.trim()]));
 function fillForm(s) {
   const d = {name: '', address: '', phone: '', dogs: '1', plan: 'nadal', day: String(weekday()), price: '39', status: 'aktiivne', worker: '', notes: '', ...s};
+  workerOptions(d.worker);
   F.forEach(k => $('f-' + k).value = d[k] ?? '');
 }
 function edit(id) {
@@ -402,11 +438,28 @@ $('q').addEventListener('input', renderSites);
 $('fs').addEventListener('change', renderSites);
 $('days').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.day = +b.dataset.d; renderDays(); renderSites(); });
 
-/* ---------- route ticks ---------- */
-$('route').addEventListener('change', e => {
-  const id = e.target.dataset.visit; if (!id) return;
-  const v = doneToday(id);
-  if (v) del('visits', v.id); else put('visits', {id: uid(), siteId: id, date: today()});
+/* ---------- staff ---------- */
+function editStaff(id) {
+  const p = state.staff.find(x => x.id === id); state.editStaff = p ? id : null;
+  $('p-name').value = p?.name || ''; $('p-phone').value = p?.phone || ''; $('p-notes').value = p?.notes || '';
+  $('p-save').textContent = p ? 'Salvesta' : 'Lisa töötaja'; $('p-cancel').hidden = !p;
+  if (p) $('p-name').focus();
+}
+$('staffForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('p-name').value.trim(); if (!name) return;
+  const old = state.staff.find(x => x.id === state.editStaff);
+  const obj = {...(old || {}), id: old ? old.id : uid(), name, phone: $('p-phone').value.trim(), notes: $('p-notes').value.trim()};
+  delete obj.sample;
+  if (old && old.name !== name) sitesOf(old.name).forEach(s => put('sites', {...s, worker: name}));
+  put('staff', obj); toast(old ? 'Töötaja salvestatud' : 'Töötaja lisatud'); editStaff(null);
+});
+$('p-cancel').addEventListener('click', () => editStaff(null));
+$('staff').addEventListener('click', e => {
+  const ed = e.target.closest('[data-editp]')?.dataset.editp; if (ed) return editStaff(ed);
+  const id = e.target.closest('[data-delp]')?.dataset.delp; if (!id) return;
+  const p = state.staff.find(x => x.id === id);
+  del('staff', id); toast('Töötaja ' + p.name + ' kustutatud. Tema aiad jäävad alles.', () => put('staff', p));
 });
 
 /* ---------- money ---------- */
@@ -427,8 +480,102 @@ $('tx').addEventListener('click', e => {
 $('clearSample').addEventListener('click', () => {
   const s = state.sites.filter(x => x.sample), t = state.tx.filter(x => x.sample);
   s.forEach(x => del('sites', x.id)); t.forEach(x => del('tx', x.id));
-  state.visits.filter(v => s.some(x => x.id === v.siteId)).forEach(v => del('visits', v.id));
-  toast('Näidisandmed kustutatud', () => { s.forEach(x => put('sites', x)); t.forEach(x => put('tx', x)); });
+  const p = state.staff.filter(x => x.sample); p.forEach(x => del('staff', x.id));
+  toast('Näidisandmed kustutatud', () => { s.forEach(x => put('sites', x)); t.forEach(x => put('tx', x)); p.forEach(x => put('staff', x)); });
+});
+
+/* ---------- optimizer ---------- */
+const LIST = {nadal: 39, '2nadal': 29, '2xnadal': 69, kord: 49};
+const listPrice = s => LIST[s.plan] + (s.plan === 'kord' ? 0 : (Math.max(1, +s.dogs || 1) - 1) * 8);
+const town = s => (String(s.address || '').split(',').pop() || '').trim() || 'aadress ilma linnata';
+function insights() {
+  const out = [], act = active(), rec = act.filter(s => s.plan !== 'kord');
+  // 1. underpriced sites
+  const low = rec.filter(s => (+s.price || 0) < listPrice(s));
+  if (low.length) {
+    const gain = low.reduce((a, s) => a + listPrice(s) - (+s.price || 0), 0);
+    out.push({t: `${low.length} klienti maksab hinnakirjast vähem`, d: low.slice(0, 4).map(s => `${s.name}: ${eur(+s.price || 0)} → ${eur(listPrice(s))}`).join(' · '), imp: gain, k: 'Hind',
+      btn: 'Tõsta hinnad hinnakirja järgi', run: () => { const old = low.map(s => ({...s})); low.forEach(s => put('sites', {...s, price: listPrice(s)})); toast('Hinnad tõstetud', () => old.forEach(s => put('sites', s))); }});
+  }
+  // 2. same town served on different days
+  const byTown = {};
+  act.forEach(s => (byTown[town(s)] ||= []).push(s));
+  for (const [tw, list] of Object.entries(byTown)) {
+    const days = [...new Set(list.map(s => +s.day))];
+    if (list.length < 2 || days.length < 2) continue;
+    const best = days.map(d => [d, list.filter(s => +s.day === d).length]).sort((a, b) => b[1] - a[1])[0][0];
+    const move = list.filter(s => +s.day !== best);
+    out.push({t: `${tw}: ${list.length} aeda ${days.length} eri päeval`, d: `Kui teed kõik ${DAYITI[best]}, säästad ${move.length} sõitu nädalas. Tõstetakse: ${move.map(s => s.name).join(', ')}.`, imp: move.length * 4.3 * 6, k: 'Marsruut',
+      btn: `Tõsta kõik ${DAYALL[best]}`, run: () => { const old = move.map(s => ({...s})); move.forEach(s => put('sites', {...s, day: best})); toast('Päevad muudetud. Teata klientidele uuest päevast.', () => old.forEach(s => put('sites', s))); }});
+  }
+  // 3. paused clients
+  const paused = state.sites.filter(s => s.status === 'paus');
+  if (paused.length) out.push({t: `${paused.length} klienti on pausil`, d: 'Saada neile kevade alguses sõnum: esimene kuu −50 %, kui jätkavad märtsis. Enamik pausil kliente tuleb tagasi, kui neid kutsuda.', imp: paused.reduce((a, s) => a + (+s.price || 0), 0), k: 'Kliendid'});
+  // 4. one-off clients
+  const once = act.filter(s => s.plan === 'kord');
+  if (once.length) out.push({t: `${once.length} ühekordset klienti`, d: 'Paku pärast tööd kord nädalas paketti 39 € eest ja esimene kuu soodsamalt.', imp: once.length * 39 * 0.4, k: 'Kliendid'});
+  // 5. unbalanced days
+  const load = [1, 2, 3, 4, 5, 6, 7].map(d => act.filter(s => +s.day === d).length);
+  const max = Math.max(...load), weekdays = load.slice(0, 5), free = weekdays.indexOf(Math.min(...weekdays)) + 1;
+  if (max >= 3 && max - Math.min(...weekdays) >= 3) out.push({t: `${DAYNAMES[load.indexOf(max) + 1][0].toUpperCase() + DAYNAMES[load.indexOf(max) + 1].slice(1)} on ülekoormatud (${max} aeda)`, d: `Uued kliendid pane ${DAYALL[free]} (${load[free - 1]} aeda). Ühtlane nädal tähendab, et saad võtta rohkem kliente ilma lisatööjõuta.`, imp: 0, k: 'Marsruut'});
+  // 6. unassigned
+  const noW = act.filter(s => !s.worker);
+  if (noW.length) out.push({t: `${noW.length} aktiivset aeda ilma tegijata`, d: noW.map(s => s.name).join(', ') + '. Määra igale aiale tegija, siis keegi ei unusta.', imp: 0, k: 'Meeskond'});
+  // 7. costs
+  const m3 = [-2, -1, 0].map(monthKey), inc3 = m3.reduce((a, m) => a + sum(state.tx, 'tulu', m), 0);
+  const fuel = state.tx.filter(t => t.kind === 'kulu' && t.cat === 'Kütus' && m3.includes(ym(t.date))).reduce((a, t) => a + +t.amount, 0);
+  if (inc3 && fuel / inc3 > 0.12) out.push({t: `Kütus sööb ${Math.round(fuel / inc3 * 100)} % tulust`, d: 'Võta uusi kliente ainult linnadest, kus sul juba on aedu. Hea tase on alla 10 %.', imp: fuel / 3 * 0.3, k: 'Kulud'});
+  const ads = state.tx.filter(t => t.kind === 'kulu' && t.cat === 'Reklaam' && m3.includes(ym(t.date))).reduce((a, t) => a + +t.amount, 0);
+  const newC = state.sites.filter(s => s.created && s.created.slice(0, 7) >= m3[0]).length;
+  if (ads) out.push({t: `Reklaam: ${eur(ads)} 3 kuuga`, d: newC ? `See tõi ${newC} uut klienti, ehk ${eur(ads / newC)} kliendi kohta. Hoia see alla ühe kuu hinna.` : 'Uusi kliente selle ajaga ei lisandunud. Proovi soovitusprogrammi: kliendile, kes toob sõbra, üks kuu tasuta.', imp: 0, k: 'Kulud'});
+  // 8. add-on
+  if (rec.length >= 3) out.push({t: 'Lisa desinfitseerimine kord kvartalis', d: `Kui pooled ${rec.length} püsikliendist võtavad 15 € desinfitseerimise kord kvartalis, on see lisatulu ilma uute klientideta.`, imp: rec.length / 2 * 15 / 3, k: 'Lisateenus'});
+  // 9. season
+  const mo = new Date().getMonth();
+  if (mo === 11 || mo <= 1) out.push({t: 'Valmista kevadkampaania ette praegu', d: 'Lumi sulab märtsis ja siis tuleb aasta suurim kliendivoog. Trüki flaierid ja kirjuta Facebooki postitus veebruaris valmis.', imp: 0, k: 'Hooaeg'});
+  if (!state.sites.length) out.push({t: 'Lisa esimesed töökohad', d: 'Optimeerija vajab andmeid. Lisa töökohad ja tulude-kulude kanded ning soovitused ilmuvad siia.', imp: 0, k: 'Algus'});
+  return out.sort((a, b) => b.imp - a.imp);
+}
+let insRun = [];
+function renderOpt() {
+  const list = insights(); insRun = list;
+  const total = list.reduce((a, x) => a + x.imp, 0);
+  $('optSub').textContent = total ? `Leidsin ${list.length} soovitust, kokku hinnanguliselt kuni ${eur(Math.round(total))} kuus lisa või säästu.` : 'Leiab sinu andmetest kohad, kust saab rohkem teenida või aega kokku hoida.';
+  $('ins').innerHTML = list.map((x, i) => `<div class="in${i === 0 && x.imp ? ' best' : ''}"><span class="k">${esc(x.k)}</span><h4>${esc(x.t)}</h4><p>${esc(x.d)}</p>${x.imp ? `<span class="imp">≈ +${esc(eur(Math.round(x.imp)))} kuus</span>` : ''}${x.btn ? `<button class="btn sm" type="button" data-ins="${i}">${esc(x.btn)}</button>` : ''}</div>`).join('');
+}
+$('ins').addEventListener('click', e => { const i = e.target.closest('[data-ins]')?.dataset.ins; if (i != null) insRun[+i]?.run?.(); });
+
+let sample = null;
+(async () => { try { sample = await window.claude?.use?.('sample'); } catch {} if (sample) $('aiBar').hidden = false; })();
+function summary() {
+  const act = active(), towns = {};
+  act.forEach(s => { const t = town(s); towns[t] ||= {aedu: 0, paevad: new Set(), kuutulu: 0}; towns[t].aedu++; towns[t].paevad.add(DAYNAMES[s.day]); towns[t].kuutulu += +s.price || 0; });
+  const months = [-5, -4, -3, -2, -1, 0].map(monthKey).map(m => ({kuu: m, tulu: sum(state.tx, 'tulu', m), kulu: sum(state.tx, 'kulu', m)}));
+  const cats = {}; state.tx.filter(t => t.kind === 'kulu').forEach(t => cats[t.cat] = (cats[t.cat] || 0) + +t.amount);
+  return {kuupaev: today(), aktiivseid: act.length, pausil: state.sites.filter(s => s.status === 'paus').length, lopetatud: state.sites.filter(s => s.status === 'lopetatud').length,
+    pusitulu_kuus: recurring(), paketid: Object.fromEntries(Object.keys(PLANS).map(p => [PLANS[p], act.filter(s => s.plan === p).length])),
+    keskmine_hind: act.length ? Math.round(act.reduce((a, s) => a + (+s.price || 0), 0) / act.length) : 0,
+    koeri_kokku: act.reduce((a, s) => a + (+s.dogs || 1), 0), tegijaid: new Set(act.map(s => s.worker).filter(Boolean)).size,
+    linnad: Object.fromEntries(Object.entries(towns).map(([k, v]) => [k, {...v, paevad: [...v.paevad]}])), kuud: months, kulud_kategooriati: cats};
+}
+$('aiBtn').addEventListener('click', async () => {
+  if (!sample) return;
+  const b = $('aiBtn'); b.disabled = true; b.textContent = 'Mõtlen…';
+  $('aiOut').innerHTML = '';
+  try {
+    const prompt = `Sa oled väikeettevõtete konsultant. Ettevõte "Puhas Käpp" koristab Harjumaal eramuaedadest koerte väljaheiteid püsitellimusega (hinnakiri: kord nädalas 39 €/kuu, kord 2 nädala jooksul 29 €, 2x nädalas 69 €, lisakoer +8 €, kevadkoristus alates 49 €). Töötajad on noored kohalikud abilised.
+Siin on ettevõtte praegused andmed JSON-is:
+${JSON.stringify(summary())}
+Anna 5 konkreetset ja seaduslikku ideed, kuidas tõsta kasumit, leida kliente või säästa aega. Lähtu andmetest (nimeta numbreid), arvesta Eesti hooaega ja tänast kuupäeva. Ära anna maksu- ega õigusnõu. Kirjuta lihtsas eesti keeles.
+Vasta ainult JSON-massiivina: [{"pealkiri": "...", "miks": "1-2 lauset, viitab andmetele", "sammud": ["...", "..."], "moju_eur_kuus": number}]`;
+    const ideas = await sample.json(prompt, {modelTier: 'default'});
+    const arr = Array.isArray(ideas) ? ideas : (ideas?.ideed || []);
+    $('aiOut').innerHTML = arr.slice(0, 6).map(x => `<div class="in"><span class="k">Claude'i idee</span><h4>${esc(x.pealkiri)}</h4><p>${esc(x.miks)}</p>${Array.isArray(x.sammud) ? `<ol>${x.sammud.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}${+x.moju_eur_kuus ? `<span class="imp">≈ +${esc(eur(Math.round(+x.moju_eur_kuus)))} kuus</span>` : ''}</div>`).join('') || '<div class="in"><p>Ideid ei tulnud. Proovi uuesti.</p></div>';
+  } catch (e) {
+    if (e?.code === 'not_granted') $('aiBar').hidden = true;
+    $('aiOut').innerHTML = `<div class="in"><p>${esc(e?.code === 'rate_limited' ? 'Liiga palju päringuid. Proovi mõne minuti pärast.' : 'Ideede genereerimine ebaõnnestus: ' + (e?.message || e))}</p></div>`;
+  }
+  b.disabled = false; b.textContent = 'Genereeri uusi ideid';
 });
 
 /* ---------- toast with undo ---------- */
