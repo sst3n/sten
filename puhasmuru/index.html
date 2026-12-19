@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puhas Käpp – koerajäätmete koristus teie aias</title>
+<meta name="description" content="Koristame koerte väljaheited teie aiast iga nädal. Tallinn ja Harjumaa. Püsiteenus alates 39 € kuus, kevadkoristus alates 49 €.">
+<style>
+  :root{--g:#16a34a;--g2:#e6f7ea;--ink:#1d2a1f;--mut:#5b6b5d;--acc:#f2b632;--bg:#fbfcf8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  a{color:var(--g)}
+  .w{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{background:#fff;border-bottom:1px solid #e3e8df;position:sticky;top:0;z-index:5}
+  header .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;font-size:1.3rem;color:var(--g);text-decoration:none}
+  .logo span{color:var(--acc)}
+  nav a{margin-left:18px;text-decoration:none;color:var(--ink);font-size:.95rem}
+  .btn{display:inline-block;background:var(--g);color:#fff;padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:700;border:0;font-size:1rem;cursor:pointer}
+  .btn.alt{background:#fff;color:var(--g);border:2px solid var(--g)}
+  .hero{padding:70px 0 60px;background:linear-gradient(180deg,var(--g2),var(--bg))}
+  .hero h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.1;margin:0 0 16px}
+  .hero p{font-size:1.2rem;color:var(--mut);max-width:620px}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .badges{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:var(--mut);font-size:.95rem}
+  section{padding:60px 0}
+  h2{font-size:1.9rem;margin:0 0 10px}
+  .lead{color:var(--mut);margin:0 0 30px}
+  .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .card{background:#fff;border:1px solid #e3e8df;border-radius:14px;padding:24px}
+  .card h3{margin:6px 0 8px}
+  .num{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff;font-weight:800}
+  .price{font-size:2.2rem;font-weight:800;color:var(--g)}
+  .price small{font-size:1rem;color:var(--mut);font-weight:500}
+  .card.hl{border:2px solid var(--g);position:relative}
+  .tag{position:absolute;top:-12px;left:20px;background:var(--acc);padding:3px 10px;border-radius:20px;font-size:.8rem;font-weight:700}
+  ul.ck{padding:0;list-style:none}
+  ul.ck li{padding-left:26px;position:relative;margin:6px 0}
+  ul.ck li:before{content:"✓";position:absolute;left:0;color:var(--g);font-weight:800}
+  .calc{background:#fff;border:1px solid #e3e8df;border-radius:14px;padding:26px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:end}
+  label{display:block;font-weight:600;margin-bottom:6px;font-size:.95rem}
+  select,input,textarea{width:100%;padding:11px;border:1px solid #cdd6c9;border-radius:8px;font:inherit;background:#fff}
+  .total{grid-column:1/-1;background:var(--g2);border-radius:10px;padding:16px;font-size:1.15rem}
+  .total b{font-size:1.6rem;color:var(--g)}
+  .alt-bg{background:#fff}
+  details{background:#fff;border:1px solid #e3e8df;border-radius:10px;padding:14px 18px;margin-bottom:10px}
+  summary{font-weight:700;cursor:pointer}
+  form.contact{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+  form.contact .full{grid-column:1/-1}
+  footer{background:var(--ink);color:#cfd8cc;padding:36px 0;font-size:.92rem}
+  footer a{color:#fff}
+  @media(max-width:640px){nav a:not(.btn){display:none}form.contact{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header><div class="w">
+  <a class="logo" href="#">Puhas<span>Käpp</span></a>
+  <nav><a href="#kuidas">Kuidas käib</a><a href="#hinnad">Hinnad</a><a href="#kkk">KKK</a><a class="btn" href="#kontakt" style="padding:9px 16px">Küsi pakkumist</a></nav>
+</div></header>
+
+<section class="hero"><div class="w">
+  <h1>Teie koer teeb oma asja.<br>Meie koristame.</h1>
+  <p>Käime kord nädalas ja korjame aiast kõik koerajäätmed. Teie aed jääb puhtaks ja lastel on kus mängida. Te ei pea enam kordagi kühvlit kätte võtma.</p>
+  <div class="cta">
+    <a class="btn" href="#kontakt">Broneeri tasuta esimene külastus</a>
+    <a class="btn alt" href="#hinnad">Vaata hindu</a>
+  </div>
+  <div class="badges"><span>📍 Tallinn ja Harjumaa</span><span>🐾 Igas suuruses koertele</span><span>🔒 Ilma pikaajalise lepinguta</span><span>🧼 Desinfitseeritud töövahendid</span></div>
+</div></section>
+
+<section id="kuidas"><div class="w">
+  <h2>Kuidas see käib</h2>
+  <p class="lead">Kolm sammu ja aed on puhas. Teie ei pea isegi kodus olema.</p>
+  <div class="grid">
+    <div class="card"><span class="num">1</span><h3>Küsite pakkumist</h3><p>Kirjutage meile aia suurus ja koerte arv. Hinna saate samal päeval.</p></div>
+    <div class="card"><span class="num">2</span><h3>Me tuleme kohale</h3><p>Käime aias kindlal nädalapäeval ja korjame kõik kokku. Vajadusel desinfitseerime ka terrassi ja mänguala.</p></div>
+    <div class="card"><span class="num">3</span><h3>Jäätmed viime ära</h3><p>Jäätmed pakime kinni ja viime ära või paneme teie segaolmejäätmete konteinerisse, nagu kokku lepime. Pärast iga külastust saate SMS-i.</p></div>
+  </div>
+</div></section>
+
+<section id="hinnad" class="alt-bg"><div class="w">
+  <h2>Hinnad</h2>
+  <p class="lead">Hinnad sisaldavad kõike: kohalesõitu, kotte ja jäätmete äraviimist. Ühe koeraga ja tavalise eramuaiaga (kuni 800 m²).</p>
+  <div class="grid">
+    <div class="card"><h3>Kord kahe nädala jooksul</h3><div class="price">29 € <small>/ kuu</small></div>
+      <ul class="ck"><li>2 külastust kuus</li><li>Sobib väikesele koerale</li><li>SMS pärast külastust</li></ul></div>
+    <div class="card hl"><span class="tag">Populaarseim</span><h3>Kord nädalas</h3><div class="price">39 € <small>/ kuu</small></div>
+      <ul class="ck"><li>4–5 külastust kuus</li><li>Kindel nädalapäev</li><li>Värav ja aed suletakse alati</li><li>Esimene külastus tasuta</li></ul></div>
+    <div class="card"><h3>Kaks korda nädalas</h3><div class="price">69 € <small>/ kuu</small></div>
+      <ul class="ck"><li>8–9 külastust kuus</li><li>Mitme koeraga kodudele</li><li>Igakuine desinfitseerimine kaasas</li></ul></div>
+    <div class="card"><h3>Kevadkoristus</h3><div class="price"><small>alates</small> 49 € <small>ühekordne</small></div>
+      <ul class="ck"><li>Kõik, mis talvega lume alla jäi</li><li>Hinna saab kokku leppida ka tunnitasuna</li><li>Sobib ka enne müüki ja enne pidu</li></ul></div>
+  </div>
+  <p style="color:var(--mut);margin-top:18px">Iga lisakoer maksab +8 € kuus. Kui aed on üle 800 m², küsige pakkumist. Desinfitseerimine eraldi tellides maksab 15 €. Talvel (dets–veebr) võite teenuse tasuta pausile panna.</p>
+
+  <h3 style="margin-top:36px">Arvutage oma hind</h3>
+  <div class="calc">
+    <div><label for="plan">Teenus</label>
+      <select id="plan"><option value="29">Kord kahe nädala jooksul</option><option value="39" selected>Kord nädalas</option><option value="69">Kaks korda nädalas</option></select></div>
+    <div><label for="dogs">Koerte arv</label>
+      <select id="dogs"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+    <div><label for="yard">Aia suurus</label>
+      <select id="yard"><option value="0">kuni 800 m²</option><option value="10">800–1500 m²</option><option value="-1">üle 1500 m²</option></select></div>
+    <div class="total" id="total"></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>Miks just meie</h2>
+  <div class="grid">
+    <div class="card"><h3>🧒 Ohutu lastele</h3><p>Koerte väljaheidetes võib olla usse ja baktereid, mis jäävad pinnasesse kuudeks. Kui aias on puhas, võivad lapsed seal muretult mängida.</p></div>
+    <div class="card"><h3>🌱 Ilusam muru</h3><p>Kui väljaheited jäävad maha, tekivad muru sisse kollased laigud. Kui need korrapäraselt ära korjata, jääb muru roheline.</p></div>
+    <div class="card"><h3>⏱ Rohkem vaba aega</h3><p>Kühvliga ringi käimise asemel saate selle aja veeta koeraga või perega.</p></div>
+    <div class="card"><h3>🦠 Puhtad tööriistad</h3><p>Desinfitseerime töövahendid ja jalanõud pärast iga aeda, et haigused ei leviks ühe koera juurest teise juurde.</p></div>
+  </div>
+</div></section>
+
+<section id="kkk" class="alt-bg"><div class="w">
+  <h2>Korduma kippuvad küsimused</h2>
+  <details><summary>Kas ma pean külastuse ajal kodus olema?</summary><p>Ei pea. Piisab, kui pääseme väravast sisse. Pärast iga külastust saadame teile SMS-i.</p></details>
+  <details><summary>Mis saab siis, kui koer on aias?</summary><p>Me armastame koeri. Sõbraliku koeraga saame hakkama, aga kui koer on närviline, palume ta selleks ajaks tuppa võtta.</p></details>
+  <details><summary>Kuhu jäätmed lähevad?</summary><p>Koerte väljaheited kuuluvad Eestis segaolmejäätmete hulka. Pakime need kinni ja viime ära. Kui soovite, paneme need teie enda segaolmejäätmete konteinerisse.</p></details>
+  <details><summary>Mis toimub talvel?</summary><p>Kui lund on palju, võite teenuse tasuta pausile panna. Kevadel sulanud lumest välja tulnud jäätmed koristame eraldi kevadkoristusena.</p></details>
+  <details><summary>Kas pean sõlmima pikaajalise lepingu?</summary><p>Ei pea. Teenuse eest makstakse kuu kaupa ja selle saab igal ajal lõpetada.</p></details>
+  <details><summary>Kas teete ka korteriühistutele ja lasteaedadele?</summary><p>Jah. Koristame ka korteriühistute õuesid, lasteaedade mänguväljakuid ja koerte jalutusalasid. Küsige pakkumist.</p></details>
+</div></section>
+
+<section id="kontakt"><div class="w">
+  <h2>Küsige pakkumist</h2>
+  <p class="lead">Vastame samal päeval. Esimene külastus on püsikliendile tasuta.</p>
+  <!-- Asenda action oma vormiteenuse aadressiga (nt Formspree) – vt README.md -->
+  <form class="contact" action="mailto:tere@puhaskapp.ee" method="post" enctype="text/plain">
+    <div><label for="n">Nimi</label><input id="n" name="nimi" required></div>
+    <div><label for="t">Telefon</label><input id="t" name="telefon" type="tel" required></div>
+    <div><label for="a">Aadress</label><input id="a" name="aadress" required></div>
+    <div><label for="k">Koerte arv</label><input id="k" name="koeri" type="number" min="1" value="1"></div>
+    <div class="full"><label for="m">Lisainfo (aia suurus, väravakood jms)</label><textarea id="m" name="lisainfo" rows="4"></textarea></div>
+    <div class="full"><button class="btn" type="submit">Saada päring</button></div>
+  </form>
+  <p style="margin-top:20px">Võite ka helistada või kirjutada WhatsAppis: <a href="tel:+37250000000">+372 5000 0000</a> · <a href="mailto:tere@puhaskapp.ee">tere@puhaskapp.ee</a></p>
+</div></section>
+
+<footer><div class="w">
+  <b>Puhas Käpp</b> · Koerajäätmete koristus Tallinnas ja Harjumaal<br>
+  <a href="mailto:tere@puhaskapp.ee">tere@puhaskapp.ee</a> · <a href="tel:+37250000000">+372 5000 0000</a>
+</div></footer>
+
+<script>
+  const $ = id => document.getElementById(id);
+  function calc(){
+    const plan = +$('plan').value, dogs = +$('dogs').value, yard = +$('yard').value;
+    if (yard < 0) { $('total').innerHTML = 'Kui aed on üle 1500 m², teeme teile <a href="#kontakt">eraldi pakkumise</a>.'; return; }
+    const sum = plan + (dogs - 1) * 8 + yard;
+    $('total').innerHTML = 'Teie hind: <b>' + sum + ' €</b> kuus · esimene külastus tasuta';
+  }
+  ['plan','dogs','yard'].forEach(id => $(id).addEventListener('change', calc));
+  calc();
+</script>
+</body>
+</html>
