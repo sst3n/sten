@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tennis edge finder</title>
-<meta name="claude:search" content="A tennis betting helper that compares a bookmaker's match odds with a sharp market price, adjusts for left-handers and your own read, and flags value bets with Kelly stakes. It keeps a bet log that tracks profit and closing-line value, and explains where tennis betting edges come from. Styled like a blue hard court with ball-yellow highlights; a value bet calculator, odds comparison sheet and staking tool.">
+<meta name="claude:search" content="A tennis betting helper that compares a bookmaker's match odds with a sharp market price, adjusts for left-handers and your own read, takes pasted match lists, and flags value bets with Kelly stakes. It keeps a bet log that tracks profit and closing-line value, and explains where tennis betting edges come from. Styled like a blue hard court with ball-yellow highlights; a value bet calculator, odds comparison sheet and staking tool.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -106,6 +106,11 @@ td input.nm{min-width:130px}
 <button id="undo" class="alt" hidden>Undo clear</button>
 <span class="copied" id="copied" aria-live="polite"></span>
 </div>
+<details id="pastebox" style="margin-top:12px"><summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">Paste matches</summary>
+<p class="note">One match per line: surface, player 1, hand 1, player 2, hand 2, Vivatbet 1, Vivatbet 2, Pinnacle 1, Pinnacle 2. Hands are L or R. Leave a Pinnacle odd empty if you don't have it.</p>
+<textarea id="pastetxt" rows="5" style="width:100%;font:16px/1.4 ui-monospace,monospace;padding:8px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)" placeholder="Hard, Sinner J., R, Draper J., L, 1.30, 3.60, 1.33, 3.55"></textarea>
+<div class="row"><button id="pastego" class="ballb">Replace slate</button><button id="pasteadd" class="alt">Add to slate</button><span class="copied" id="pastemsg" aria-live="polite"></span></div>
+</details>
 <div class="sum" id="slatesum"></div>
 </div>
 </div>
@@ -273,6 +278,26 @@ document.addEventListener('click',e=>{
 $('add').onclick=()=>{st.rows.push({s:'Hard',p1:'',h1:'R',p2:'',h2:'R',o1:'',o2:'',s1:'',s2:'',adj:0});st.sample=false;render();$(`r${st.rows.length-1}-p1`).focus()};
 $('clear').onclick=()=>{undoRows=st.rows;st.rows=[];st.sample=false;render();$('undo').hidden=false};
 $('undo').onclick=()=>{if(undoRows){st.rows=undoRows;undoRows=null;render()}$('undo').hidden=true};
+function parsePaste(){
+ const rows=[];let bad=0;
+ for(const line of $('pastetxt').value.split(/\n/)){
+  if(!line.trim())continue;
+  const f=line.split(/[,;\t]/).map(x=>x.trim());
+  if(f.length<7){bad++;continue}
+  const S=(f[0]||'Hard').toLowerCase(),H=x=>/^l/i.test(x)?'L':/^r/i.test(x)?'R':'?';
+  rows.push({s:S.startsWith('c')?'Clay':S.startsWith('g')?'Grass':'Hard',p1:f[1],h1:H(f[2]),p2:f[3],h2:H(f[4]),o1:f[5],o2:f[6],s1:f[7]||'',s2:f[8]||'',adj:0});
+ }
+ return {rows,bad};
+}
+function doPaste(replace){
+ const {rows,bad}=parsePaste();
+ if(!rows.length){$('pastemsg').textContent='No matches found: check the format above';return}
+ if(replace){undoRows=st.rows;$('undo').hidden=false;st.rows=rows}else st.rows=st.rows.concat(rows);
+ st.sample=false;render();$('pastetxt').value='';
+ $('pastemsg').textContent=`Added ${rows.length} match${rows.length>1?'es':''}`+(bad?`, skipped ${bad} line${bad>1?'s':''}`:'');
+}
+$('pastego').onclick=()=>doPaste(true);
+$('pasteadd').onclick=()=>doPaste(false);
 $('copy').onclick=async()=>{
  const lines=st.rows.map(calc).filter(c=>c.pick).map(c=>`${c.pick.n} @ ${fmt(c.pick.o)}  stake €${fmt(c.stake)}  (EV +${fmt(c.pick.ev,1)}%, fair ${fmt(1/c.pick.q)})`);
  const txt=lines.length?`Tennis value bets ${today()}\n`+lines.join('\n'):`No value bets on ${today()}`;
