@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tennis edge finder</title>
+<meta name="claude:search" content="A tennis betting helper that compares a bookmaker's match odds with a sharp market price, adjusts for left-handers and your own read, and flags value bets with Kelly stakes. It keeps a bet log that tracks profit and closing-line value, and explains where tennis betting edges come from. Styled like a blue hard court with ball-yellow highlights; a value bet calculator, odds comparison sheet and staking tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6f8,#0c1a2e);--ink:light-dark(#0d1b2a,#e8eef6);--mute:light-dark(#4a5a6e,#9fb0c6);
+--court:#1d4f91;--court2:#163d70;--line:#ffffff;--ball:#d4ec2a;--clay:#c8552b;--grass:#2f7d3b;
+--card:light-dark(#ffffff,#12253f);--rule:light-dark(#d6dde6,#22395a);--good:light-dark(#11733a,#5fd68a);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}h3{font-size:22px}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.court{background:var(--court);color:#fff;position:relative;overflow:hidden}
+.court::before{content:"";position:absolute;inset:18px max(5vw,16px);border:3px solid rgba(255,255,255,.55);pointer-events:none}
+.court .wrap{position:relative;z-index:1;padding:14px clamp(8px,2vw,24px)}
+.court p{color:#dbe6f5;max-width:68ch}
+.ball{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:var(--ball);box-shadow:inset -3px -3px 0 rgba(0,0,0,.15);vertical-align:.02em;margin-right:.25em}
+nav.scroll{display:flex;gap:18px;margin-top:14px;white-space:nowrap}
+nav.scroll a{color:#fff;text-decoration:none;border-bottom:2px solid var(--ball);padding:6px 0}
+.pane{background:var(--card);color:var(--ink);border-radius:10px;padding:16px;margin-top:22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.settings{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end}
+label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+input,select,button{font:inherit;font-size:16px}
+input,select{border:1px solid var(--rule);border-radius:6px;padding:8px;background:var(--bg);color:var(--ink);min-height:44px}
+input[type=number]{width:96px}
+button{min-height:44px;border-radius:6px;border:0;padding:0 16px;cursor:pointer;font-weight:600;background:var(--court);color:#fff}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+button.ballb{background:var(--ball);color:#0d1b2a}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th{font-size:13px;color:var(--mute);font-weight:600;text-align:left;padding:8px 6px;border-bottom:2px solid var(--rule);white-space:nowrap}
+td{padding:6px;border-bottom:1px solid var(--rule);vertical-align:middle}
+td:nth-last-child(-n+4){white-space:nowrap}
+td input{width:100%;min-width:64px}
+td input.nm{min-width:130px}
+.slate td input[type=number]{width:74px}
+.verdict{font-weight:600;white-space:nowrap}
+.yes{color:var(--good)}.no{color:var(--mute)}.neg{color:var(--bad)}
+.tag{display:inline-block;font-size:13px;padding:1px 7px;border-radius:10px;background:var(--ball);color:#0d1b2a;font-weight:600}
+.surf{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.note{font-size:14px;color:var(--mute)}
+.pane .note{color:var(--mute)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.sum div{border-left:4px solid var(--court);padding:4px 12px}
+.sum b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:34px;line-height:1.1}
+.ev{display:grid;gap:14px}
+.evr{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:6px 18px;align-items:start;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.bar{height:12px;border-radius:6px;background:var(--rule);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--court)}
+.bar i.hi{background:var(--good)}.bar i.lo{background:var(--clay)}
+.evr p{margin:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
+.steps div{background:var(--card);border-radius:10px;padding:16px;border-top:6px solid var(--ball)}
+.steps h3{font-size:20px;margin-bottom:6px}
+.warn{background:var(--clay);color:#fff}
+.warn p{max-width:80ch}
+.src li{margin:4px 0}
+.copied{color:var(--good);font-size:14px}
+@media(max-width:700px){.evr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td input{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band court" id="today">
+<div class="wrap">
+<h1><span class="ball"></span>Only bet when Vivatbet's price beats the sharp line</h1>
+<p>Enter today's matches with Vivatbet's odds and Pinnacle's odds from an odds comparison site. The finder strips the margin off Pinnacle's price to get a fair chance for each player, adds your lefty and fatigue adjustments, and flags only the bets with enough expected value. Most days that's zero or one bet. That's normal.</p>
+<nav class="scroll"><a href="#today">Today's slate</a><a href="#log">Bet log</a><a href="#edges">Where edges come from</a><a href="#routine">Daily routine</a><a href="#sources">Sources</a></nav>
+
+<div class="pane">
+<div class="settings">
+<label>Bankroll (€)<input id="bank" type="number" min="0" step="10"></label>
+<label>Minimum edge (EV %)<input id="minev" type="number" min="0" max="50" step="0.5"></label>
+<label>Kelly fraction<select id="kf"><option value="0.1">1/10</option><option value="0.25">1/4</option><option value="0.5">1/2</option></select></label>
+<label>Max stake (% of bankroll)<input id="cap" type="number" min="0.5" max="10" step="0.5"></label>
+<label>Lefty nudge (pp)<input id="lefty" type="number" min="-5" max="5" step="0.5"></label>
+<label>Odds range<span style="display:flex;gap:6px"><input id="omin" type="number" step="0.05" aria-label="Minimum odds"><input id="omax" type="number" step="0.1" aria-label="Maximum odds"></span></label>
+</div>
+<p class="note">Lefty nudge adds percentage points to a left-hander facing a right-hander. Keep it at 0 unless your own results show the market underrates lefties: the research says the edge is real on court but probably already priced in.</p>
+
+<div class="scroll"><table class="slate stack" id="slate">
+<thead><tr><th>Surface</th><th>Player 1</th><th>Hand</th><th>Player 2</th><th>Hand</th><th>Vivatbet 1</th><th>Vivatbet 2</th><th>Pinnacle 1</th><th>Pinnacle 2</th><th>Your adj. P1 (pp)</th><th>Fair %</th><th>Best bet</th><th>Stake</th><th></th></tr></thead>
+<tbody></tbody>
+</table></div>
+<p class="note" id="samplenote">Sample matches and odds, for illustration: replace them with today's.</p>
+<div class="row">
+<button id="add" class="ballb">Add match</button>
+<button id="copy" class="alt">Copy bets</button>
+<button id="clear" class="alt">Clear slate</button>
+<button id="undo" class="alt" hidden>Undo clear</button>
+<span class="copied" id="copied" aria-live="polite"></span>
+</div>
+<div class="sum" id="slatesum"></div>
+</div>
+</div>
+</header>
+
+<section class="band" id="log">
+<div class="wrap">
+<h2>Beat the closing line, and profit follows</h2>
+<p style="max-width:70ch">After each match, enter Pinnacle's closing odds for both players and the result. Closing-line value (CLV) is the proof of a real edge. Profit over 50 bets is mostly luck; positive CLV over a few hundred bets is skill.</p>
+<div class="sum" id="logsum"></div>
+<div class="scroll"><table class="stack" id="logt">
+<thead><tr><th>Date</th><th>Pick</th><th>Odds taken</th><th>Stake</th><th>Pinnacle close (pick)</th><th>Pinnacle close (opp.)</th><th>CLV</th><th>Result</th><th>Profit</th><th></th></tr></thead>
+<tbody></tbody>
+</table></div>
+<p class="note" id="logempty">No bets logged yet. Press "Log" on a flagged bet in today's slate once you've placed it.</p>
+<p class="note" id="savedwhere"></p>
+</div>
+</section>
+
+<section class="band" id="edges" style="background:var(--card)">
+<div class="wrap">
+<h2>The edge is in the price gap, not in picking winners</h2>
+<p style="max-width:70ch">What betting guides, podcasts and published research say about where a tennis bettor can still win, ranked by how well each idea is supported. The longer the bar, the stronger the evidence that it makes money, not just that it predicts results.</p>
+<div class="ev" id="evlist"></div>
+</div>
+</section>
+
+<section class="band" id="routine">
+<div class="wrap">
+<h2>Fifteen minutes a day</h2>
+<div class="steps">
+<div><h3>1. Pull the slate</h3><p>Open Vivatbet's tennis page and list the ATP and WTA tour matches for today. Skip ITF and Challenger unless you follow them closely: the sharp prices there are thinner.</p></div>
+<div><h3>2. Get the sharp line</h3><p>Look up Pinnacle's odds for the same matches on an odds comparison site. No sharp price means no reliable fair chance, so no bet.</p></div>
+<div><h3>3. Add what the market may miss</h3><p>Use "Your adj." only for news the line hasn't caught yet: a late injury report, a long match the night before, a surface switch after a long swing. Keep it small, ±1 to 3 points.</p></div>
+<div><h3>4. Bet the flags, log them</h3><p>Place only the bets marked in yellow, at the stake shown. Log each one, then fill in the closing odds and result afterwards.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band warn">
+<div class="wrap">
+<h2>No tool finds an edge every day</h2>
+<p>A bookmaker's margin on a tennis match is usually 5 to 8%. You need a better price than the fair line by more than that, and most days no match has one. Soft bookmakers also cap or close accounts that keep beating the closing line. Stake only what you can afford to lose. If betting stops being fun, help in Estonia: mangurlus.ee (<a href="https://www.mangurlus.ee">www.mangurlus.ee</a>).</p>
+</div>
+</section>
+
+<section class="band" id="sources">
+<div class="wrap">
+<h2>Sources</h2>
+<ul class="src" id="srclist"></ul>
+<p class="note">I couldn't watch videos, so these notes come from written guides, podcast pages and published research. Profit figures from tipsters are self-reported and unverified.</p>
+</div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(v);return Number.isFinite(n)?n:NaN};
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toFixed(d):'–';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const SURF={Hard:'var(--court)',Clay:'var(--clay)',Grass:'var(--grass)'};
+
+const SAMPLE=[
+ {s:'Hard',p1:'Sinner J.',h1:'R',p2:'Draper J.',h2:'L',o1:1.30,o2:3.60,s1:1.33,s2:3.55,adj:0},
+ {s:'Hard',p1:'Shelton B.',h1:'L',p2:'Fritz T.',h2:'R',o1:2.32,o2:1.65,s1:2.10,s2:1.80,adj:0},
+ {s:'Hard',p1:'Sabalenka A.',h1:'R',p2:'Gauff C.',h2:'R',o1:1.55,o2:2.45,s1:1.60,s2:2.45,adj:0},
+ {s:'Hard',p1:'Rune H.',h1:'R',p2:'Musetti L.',h2:'R',o1:1.95,o2:1.85,s1:1.88,s2:2.00,adj:-2}
+];
+const DEF={bank:500,minev:4,kf:'0.25',cap:2,lefty:0,omin:1.3,omax:5,rows:SAMPLE,sample:true};
+let st=null,undoRows=null,log=[],db=null;
+
+function load(){try{const x=JSON.parse(localStorage.getItem('te-state'));if(x&&x.rows)return x}catch(e){}return null}
+function save(){try{localStorage.setItem('te-state',JSON.stringify(st))}catch(e){}}
+function setSettings(){for(const k of ['bank','minev','kf','cap','lefty','omin','omax'])$(k).value=st[k]}
+
+function calc(r){
+ const o1=num(r.o1),o2=num(r.o2),s1=num(r.s1),s2=num(r.s2);
+ const sharp=s1>1&&s2>1;
+ let p=sharp?(1/s1)/(1/s1+1/s2):NaN;
+ if(sharp){
+  const nudge=num(st.lefty)||0;
+  if(r.h1==='L'&&r.h2==='R')p+=nudge/100;
+  if(r.h1==='R'&&r.h2==='L')p-=nudge/100;
+  p+=(num(r.adj)||0)/100;
+  p=Math.min(.99,Math.max(.01,p));
+ }
+ const out={p,sharp,margin:o1>1&&o2>1?(1/o1+1/o2-1)*100:NaN,pick:null};
+ if(!sharp||!(o1>1&&o2>1))return out;
+ const sides=[{n:r.p1||'Player 1',o:o1,q:p},{n:r.p2||'Player 2',o:o2,q:1-p}].map(x=>({...x,ev:(x.q*x.o-1)*100}));
+ const b=sides.sort((a,c)=>c.ev-a.ev)[0];
+ out.best=b;
+ const inRange=b.o>=num(st.omin)&&b.o<=num(st.omax);
+ if(b.ev>=num(st.minev)&&inRange){
+  const f=(b.q*b.o-1)/(b.o-1)*num(st.kf);
+  out.stake=Math.max(0,Math.min(f,num(st.cap)/100))*num(st.bank);
+  out.pick=b;
+ }
+ out.inRange=inRange;
+ return out;
+}
+
+const COLS=[['s','sel'],['p1','nm'],['h1','hand'],['p2','nm'],['h2','hand'],['o1','n'],['o2','n'],['s1','n'],['s2','n'],['adj','n']];
+function cell(r,i,[k,t]){
+ const id=`r${i}-${k}`;
+ if(t==='sel')return `<td><span class="surf" style="background:${SURF[r.s]||'var(--mute)'}"></span><select id="${id}" data-i="${i}" data-k="${k}" aria-label="Surface">${['Hard','Clay','Grass'].map(x=>`<option${x===r.s?' selected':''}>${x}</option>`).join('')}</select></td>`;
+ if(t==='hand')return `<td><select id="${id}" data-i="${i}" data-k="${k}" aria-label="Hand">${['R','L','?'].map(x=>`<option${x===r[k]?' selected':''}>${x}</option>`).join('')}</select></td>`;
+ if(t==='nm')return `<td><input class="nm" id="${id}" data-i="${i}" data-k="${k}" value="${esc(r[k])}" aria-label="Player name"></td>`;
+ return `<td><input type="number" step="0.01" id="${id}" data-i="${i}" data-k="${k}" value="${esc(r[k])}"></td>`;
+}
+function verdict(c){
+ if(!c.sharp)return ['<span class="no">Needs Pinnacle odds</span>',''];
+ if(!c.best)return ['<span class="no">Needs Vivatbet odds</span>',''];
+ if(c.pick)return [`<span class="verdict yes"><span class="tag">BET</span> ${esc(c.pick.n)} @ ${fmt(c.pick.o)}<br><small>EV +${fmt(c.pick.ev,1)}%</small></span>`,`€${fmt(c.stake)}`];
+ const why=!c.inRange?'odds outside range':`best EV ${fmt(c.best.ev,1)}%`;
+ return [`<span class="${c.best.ev<0?'neg':'no'}">No bet<br><small>${why}</small></span>`,''];
+}
+function render(){
+ const tb=$('slate').tBodies[0];
+ tb.innerHTML=st.rows.map((r,i)=>{
+  const c=calc(r),[v,stake]=verdict(c);
+  return `<tr>${COLS.map(col=>cell(r,i,col)).join('')}<td id="f${i}">${c.sharp?fmt(c.p*100,1)+' / '+fmt(100-c.p*100,1):'–'}</td><td id="v${i}">${v}</td><td id="k${i}">${stake}</td><td>${c.pick?`<button class="alt" data-log="${i}">Log</button> `:''}<button class="alt" data-del="${i}" aria-label="Remove match">✕</button></td></tr>`;
+ }).join('');
+ $('samplenote').hidden=!st.sample;
+ summary();
+}
+function refreshRow(i){
+ const c=calc(st.rows[i]),[v,stake]=verdict(c);
+ $('f'+i).textContent=c.sharp?fmt(c.p*100,1)+' / '+fmt(100-c.p*100,1):'–';
+ $('v'+i).innerHTML=v;$('k'+i).textContent=stake;
+ const act=$('v'+i).nextElementSibling.nextElementSibling;
+ act.innerHTML=(c.pick?`<button class="alt" data-log="${i}">Log</button> `:'')+`<button class="alt" data-del="${i}" aria-label="Remove match">✕</button>`;
+ summary();
+}
+function summary(){
+ const cs=st.rows.map(calc),bets=cs.filter(c=>c.pick);
+ const stake=bets.reduce((a,c)=>a+c.stake,0);
+ const ev=bets.reduce((a,c)=>a+c.stake*c.pick.ev/100,0);
+ const mg=cs.map(c=>c.margin).filter(Number.isFinite);
+ $('slatesum').innerHTML=[
+  ['Value bets',bets.length+' of '+st.rows.length],
+  ['Total stake','€'+fmt(stake)],
+  ['Expected profit','€'+fmt(ev)],
+  ['Vivatbet avg margin',mg.length?fmt(mg.reduce((a,b)=>a+b,0)/mg.length,1)+'%':'–']
+ ].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
+ save();
+}
+
+// ---------- events: slate
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.i!==undefined){st.rows[+t.dataset.i][t.dataset.k]=t.value;st.sample=false;$('samplenote').hidden=true;
+  if(t.dataset.k==='s')render();else refreshRow(+t.dataset.i);return}
+ if(['bank','minev','kf','cap','lefty','omin','omax'].includes(t.id)){st[t.id]=t.value;st.rows.forEach((_,i)=>refreshRow(i));}
+});
+document.addEventListener('change',e=>{if(e.target.dataset.i!==undefined&&e.target.tagName==='SELECT'){st.rows[+e.target.dataset.i][e.target.dataset.k]=e.target.value;render()}});
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.del!==undefined){st.rows.splice(+t.dataset.del,1);render();}
+ if(t.dataset.log!==undefined){const r=st.rows[+t.dataset.log],c=calc(r);if(!c.pick)return;
+  addBet({id:'b'+Date.now(),date:today(),pick:c.pick.n,match:`${r.p1} v ${r.p2}`,odds:c.pick.o,stake:+c.stake.toFixed(2),fair:+(1/c.pick.q).toFixed(3),c1:'',c2:'',res:'pending'});
+  t.textContent='Logged';t.disabled=true;}
+ if(t.dataset.ldel!==undefined){delBet(t.dataset.ldel)}
+});
+$('add').onclick=()=>{st.rows.push({s:'Hard',p1:'',h1:'R',p2:'',h2:'R',o1:'',o2:'',s1:'',s2:'',adj:0});st.sample=false;render();$(`r${st.rows.length-1}-p1`).focus()};
+$('clear').onclick=()=>{undoRows=st.rows;st.rows=[];st.sample=false;render();$('undo').hidden=false};
+$('undo').onclick=()=>{if(undoRows){st.rows=undoRows;undoRows=null;render()}$('undo').hidden=true};
+$('copy').onclick=async()=>{
+ const lines=st.rows.map(calc).filter(c=>c.pick).map(c=>`${c.pick.n} @ ${fmt(c.pick.o)}  stake €${fmt(c.stake)}  (EV +${fmt(c.pick.ev,1)}%, fair ${fmt(1/c.pick.q)})`);
+ const txt=lines.length?`Tennis value bets ${today()}\n`+lines.join('\n'):`No value bets on ${today()}`;
+ try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied'}catch(err){$('copied').textContent='Copy blocked by the browser'}
+ setTimeout(()=>$('copied').textContent='',2500);
+};
+
+// ---------- bet log
+function clv(b){const c1=num(b.c1),c2=num(b.c2);if(!(c1>1&&c2>1))return NaN;const fair=(1/c1+1/c2)/(1/c1);return (b.odds/fair-1)*100}
+function profit(b){return b.res==='won'?b.stake*(b.odds-1):b.res==='lost'?-b.stake:0}
+function renderLog(){
+ const tb=$('logt').tBodies[0];
+ const rows=[...log].sort((a,b)=>b.date<a.date?-1:1);
+ tb.innerHTML=rows.map(b=>{const v=clv(b),p=profit(b);return `<tr>
+<td>${esc(b.date)}</td><td><b>${esc(b.pick)}</b><br><small class="note">${esc(b.match)}</small></td><td>${fmt(b.odds)}</td><td>€${fmt(b.stake)}</td>
+<td><input type="number" step="0.01" id="c1-${esc(b.id)}" data-lid="${esc(b.id)}" data-lk="c1" value="${esc(b.c1)}" aria-label="Closing odds pick"></td>
+<td><input type="number" step="0.01" id="c2-${esc(b.id)}" data-lid="${esc(b.id)}" data-lk="c2" value="${esc(b.c2)}" aria-label="Closing odds opponent"></td>
+<td id="clv-${esc(b.id)}" class="${v>0?'yes':v<0?'neg':'no'}">${Number.isFinite(v)?(v>0?'+':'')+fmt(v,1)+'%':'–'}</td>
+<td><select id="res-${esc(b.id)}" data-lid="${esc(b.id)}" data-lk="res" aria-label="Result">${['pending','won','lost','void'].map(x=>`<option${x===b.res?' selected':''}>${x}</option>`).join('')}</select></td>
+<td class="${p>0?'yes':p<0?'neg':'no'}">${b.res==='pending'?'–':(p>=0?'+':'')+'€'+fmt(p)}</td>
+<td><button class="alt" data-ldel="${esc(b.id)}" aria-label="Delete bet">✕</button></td></tr>`}).join('');
+ $('logempty').hidden=log.length>0;
+ const settled=log.filter(b=>b.res==='won'||b.res==='lost');
+ const staked=settled.reduce((a,b)=>a+b.stake,0),pr=settled.reduce((a,b)=>a+profit(b),0);
+ const cl=log.map(clv).filter(Number.isFinite);
+ $('logsum').innerHTML=[
+  ['Bets logged',log.length],['Settled',settled.length],['Profit',(pr>=0?'+':'')+'€'+fmt(pr)],
+  ['ROI',staked?fmt(pr/staked*100,1)+'%':'–'],['Average CLV',cl.length?(cl.reduce((a,b)=>a+b,0)/cl.length>0?'+':'')+fmt(cl.reduce((a,b)=>a+b,0)/cl.length,1)+'%':'–']
+ ].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
+}
+function saveLocalLog(){try{localStorage.setItem('te-log',JSON.stringify(log))}catch(e){}}
+async function addBet(b){log.push(b);renderLog();saveLocalLog();if(db){try{await db.doc('bets/'+b.id).set(b)}catch(e){}}}
+async function delBet(id){log=log.filter(b=>b.id!==id);renderLog();saveLocalLog();if(db){try{await db.doc('bets/'+id).delete()}catch(e){}}}
+const pend={};
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.lid===undefined)return;
+ const b=log.find(x=>x.id===t.dataset.lid);if(!b)return;b[t.dataset.lk]=t.value;renderLog();saveLocalLog();
+ if(db){clearTimeout(pend[b.id]);pend[b.id]=setTimeout(()=>db.doc('bets/'+b.id).set({...b}).catch(()=>{}),400)}});
+
+// ---------- evidence
+const EV=[
+ {t:'Soft book vs sharp line',s:5,c:'hi',d:'Pinnacle runs 2–4% margins and moves fast; soft books (5–7%) lag. Betting soft books only when they beat Pinnacle\'s price returned +3.8% over 14 seasons of football. The same logic is what this finder does. Catch: winning accounts get limited.'},
+ {t:'Closing-line value',s:5,c:'hi',d:'Beating the closing price is the best sign of skill; it tends to turn into profit after roughly 500 bets. Your bet log tracks it.'},
+ {t:'Line shopping',s:4,c:'hi',d:'Taking the best price across bookmakers is free expected value. If another book you use has a better price than Vivatbet, take it.'},
+ {t:'Fatigue, injuries, schedule',s:3,c:'',d:'Guides say casual money ignores a long match the night before, travel or a niggle. Plausible, and news can beat the line, but no published test of profit. Use the per-match adjustment, small.'},
+ {t:'Left-handers',s:2,c:'lo',d:'The lefty advantage is real but shrinking: bigger for men than women, smaller at higher levels, not tied to surface, and explained by opponents rarely facing lefties. No study checks whether bookmakers already price it in, so the nudge defaults to 0.'},
+ {t:'Surface specialists',s:2,c:'lo',d:'Surface form matters a lot, which is exactly why the market already prices it. Edge only right after a surface switch, when lines lean on recent results.'},
+ {t:'Favourite-longshot bias',s:2,c:'lo',d:'Heavy favourites are said to be better value than big underdogs. Widely repeated, rarely cited for tennis; the finder\'s odds range (1.30–5.00) keeps you away from the extremes anyway.'},
+ {t:'Tipster systems',s:1,c:'lo',d:'Podcast and YouTube claims like 17% ROI over 7,000 bets are self-reported. Academic work finds many "inefficiencies" vanish once you account for testing lots of ideas.'}
+];
+$('evlist').innerHTML=EV.map(x=>`<div class="evr"><div><h3>${x.t}</h3><div class="bar" role="img" aria-label="Evidence ${x.s} of 5"><i class="${x.c}" style="width:${x.s*20}%"></i></div></div><p>${x.d}</p></div>`).join('');
+
+const SRC=[
+ ['A view from the Pinnacle (soft books vs Pinnacle, 14 seasons)','https://networked.substack.com/p/a-view-from-the-pinnacle'],
+ ['Closing line value guide','https://tipero2.pages.dev/guides/closing-line-value'],
+ ['Left-handedness in professional and amateur tennis (PMC)','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3492260/'],
+ ['Journal of Sports Science and Medicine: lefty advantage','https://jssm.org/jssm-12-346.xml-Fulltext'],
+ ['Fagan, Haugh & Cooper: rating model with a lefty factor','https://core.ac.uk/download/200756864.pdf'],
+ ['ATP 2006–2015: do lefties have an advantage?','https://tondji.github.io/journal/atp-tennis-analysis-2006-2015-do-lefties-have-an-advantage.html'],
+ ['Applied Economics 2017: data-snooping and market efficiency','https://informahealthcare.com/doi/abs/10.1080/00036846.2017.1394973'],
+ ['Tennis.com: 3 things to know before betting on tennis','https://tennis.com/news/articles/3-things-you-need-to-know-before-betting-on-tennis'],
+ ['Tennis.com: tennis betting 101','https://tennis.com/news/articles/tennis-betting-101-the-experts-share-their-wagering-wisdom'],
+ ['TennisNerd: tennis betting tips','https://www.tennisnerd.net/tennis-betting/best-tips-strategies'],
+ ['FanDuel: how to bet on tennis','https://www.fanduel.com/research/theduel/how-to-bet-on-tennis'],
+ ['Circles Off podcast: a sharp bettor\'s tennis loophole','https://zeno.fm/podcast/circles-off-sports-betting-podcasts/episodes/how-a-sharp-bettor-exploited-a-secret-tennis-loophole'],
+ ['Podcast: James from Tennis Pilot','https://www.buzzsprout.com/1340614/episodes/12673160-james-from-tennis-pilot'],
+ ['OddsPapi: tennis Elo model vs the closing line','https://oddspapi.io/blog/tennis-elo-model-python/']
+];
+$('srclist').innerHTML=SRC.map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('');
+
+// ---------- boot
+function start(d){
+ st=(d&&d.rows)?d:(load()||structuredClone(DEF));
+ setSettings();render();
+ try{log=JSON.parse(localStorage.getItem('te-log'))||[]}catch(e){log=[]}
+ renderLog();
+ $('savedwhere').textContent='Your log is saved in this browser.';
+}
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+
+(async()=>{
+ try{
+  const x=await window.claude?.use?.('db');if(!x)return;db=x;
+  const timer=setTimeout(()=>{},10000);
+  const snap=await db.collection('bets').get();clearTimeout(timer);
+  if(snap.metadata?.fromCache&&!snap.docs.length)return;
+  const remote=snap.docs.map(s=>({...s.data()}));
+  const ids=new Set(remote.map(b=>b.id));
+  for(const b of log)if(!ids.has(b.id)){remote.push(b);db.doc('bets/'+b.id).set(b).catch(()=>{})}
+  log=remote;saveLocalLog();renderLog();
+  $('savedwhere').textContent='Your log is saved to your account, so it follows you across devices.';
+ }catch(e){}
+})();
+}
+</script>
+</body>
+</html>
